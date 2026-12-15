@@ -182,54 +182,20 @@ def fetch_pubmed():
     return groups
 
 
-MODELS_URL = "https://models.github.ai/inference/chat/completions"
-MODELS_NAME = os.environ.get("MODELS_NAME") or "openai/gpt-4o-mini"
-TR_PROMPT = ("你是醫學期刊編輯。把每個英文研究篇名翻成台灣用語的繁體中文：忠實、不增刪、不加評論，"
-             "醫學名詞用台灣臨床慣用譯名，試驗名稱縮寫與藥名可保留英文。只輸出 JSON 物件：鍵為輸入的編號，值為譯名。")
+TITLES = ROOT / "titles.json"
 
 
 def translate_titles(groups):
-    """把篇名翻成繁體中文。已翻過的沿用線上的 titles.json；翻譯失敗時該篇只顯示英文。"""
-    cache = {}
+    """套用 repo 內 titles.json 的中文譯名（由 tools/translate_titles.py 產生）；沒有譯名的維持英文。"""
     try:
-        req = urllib.request.Request(f"{SITE_URL}/latest/titles.json", headers={"User-Agent": "aging-site-build"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            cache = {k: v for k, v in json.load(r).items() if isinstance(v, str)}
-    except Exception as err:
-        print("沒有可沿用的譯名快取：", err)
+        cache = json.loads(TITLES.read_text(encoding="utf-8"))
+    except Exception:
+        cache = {}
     rows = [r for _, rs in groups for r in rs]
-    todo = [r for r in rows if r["pmid"] not in cache]
-    token = os.environ.get("MODELS_TOKEN")
-    if todo and not token:
-        print(f"未設定 MODELS_TOKEN，{len(todo)} 篇維持英文")
-    elif todo:
-        for i in range(0, len(todo), 10):
-            batch = todo[i:i + 10]
-            body = {"model": MODELS_NAME, "temperature": 0, "response_format": {"type": "json_object"},
-                    "messages": [{"role": "system", "content": TR_PROMPT},
-                                 {"role": "user", "content": json.dumps({r["pmid"]: r["title"] for r in batch}, ensure_ascii=False)}]}
-            try:
-                req = urllib.request.Request(MODELS_URL, data=json.dumps(body).encode("utf-8"),
-                                             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                                                      "Accept": "application/vnd.github+json", "User-Agent": "aging-site-build"})
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    raw = r.read().decode("utf-8", "replace")
-                try:
-                    out = json.loads(json.loads(raw)["choices"][0]["message"]["content"])
-                except Exception:
-                    print("翻譯服務回應無法解析：", r.status, r.headers.get("Content-Type"), raw[:300])
-                    raise
-                for r in batch:
-                    zh = out.get(r["pmid"])
-                    if isinstance(zh, str) and zh.strip() and re.search(r"[一-鿿]", zh):
-                        cache[r["pmid"]] = zh.strip()
-            except Exception as err:
-                detail = err.read()[:300].decode("utf-8", "replace") if hasattr(err, "read") else ""
-                print("翻譯失敗：", err, detail)
     for r in rows:
-        r["zh"] = cache.get(r["pmid"])
+        zh = cache.get(r["pmid"])
+        r["zh"] = zh if isinstance(zh, str) and zh.strip() else None
     print(f"譯名：{sum(1 for r in rows if r['zh'])}/{len(rows)}")
-    return {r["pmid"]: r["zh"] for r in rows if r["zh"]}
 
 
 def latest_html(groups, now):
@@ -345,8 +311,8 @@ def build():
         print("PubMed 檢索失敗：", err)
         groups = None
     (OUT / "latest").mkdir(exist_ok=True)
-    titles = translate_titles(groups) if groups else {}
-    (OUT / "latest" / "titles.json").write_text(json.dumps(titles, ensure_ascii=False, indent=0), encoding="utf-8")
+    if groups:
+        translate_titles(groups)
     (OUT / "latest" / "index.html").write_text(
         page(f"最新研究｜{SITE_NAME}", f"PubMed 最近 {PM_DAYS} 天新收錄的抗老相關人體研究清單，每天自動更新。",
              f"{SITE_URL}/latest/", latest_html(groups, now), 1), encoding="utf-8")
