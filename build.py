@@ -213,7 +213,12 @@ def translate_titles(groups):
                                              headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
                                                       "Accept": "application/vnd.github+json", "User-Agent": "aging-site-build"})
                 with urllib.request.urlopen(req, timeout=120) as r:
-                    out = json.loads(json.load(r)["choices"][0]["message"]["content"])
+                    raw = r.read().decode("utf-8", "replace")
+                try:
+                    out = json.loads(json.loads(raw)["choices"][0]["message"]["content"])
+                except Exception:
+                    print("翻譯服務回應無法解析：", r.status, r.headers.get("Content-Type"), raw[:300])
+                    raise
                 for r in batch:
                     zh = out.get(r["pmid"])
                     if isinstance(zh, str) and zh.strip() and re.search(r"[一-鿿]", zh):
