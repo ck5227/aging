@@ -182,10 +182,55 @@ def fetch_pubmed():
     return groups
 
 
+MODELS_URL = "https://models.github.ai/inference/chat/completions"
+MODELS_NAME = os.environ.get("MODELS_NAME") or "openai/gpt-4o-mini"
+TR_PROMPT = ("你是醫學期刊編輯。把每個英文研究篇名翻成台灣用語的繁體中文：忠實、不增刪、不加評論，"
+             "醫學名詞用台灣臨床慣用譯名，試驗名稱縮寫與藥名可保留英文。只輸出 JSON 物件：鍵為輸入的編號，值為譯名。")
+
+
+def translate_titles(groups):
+    """把篇名翻成繁體中文。已翻過的沿用線上的 titles.json；翻譯失敗時該篇只顯示英文。"""
+    cache = {}
+    try:
+        req = urllib.request.Request(f"{SITE_URL}/latest/titles.json", headers={"User-Agent": "aging-site-build"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            cache = {k: v for k, v in json.load(r).items() if isinstance(v, str)}
+    except Exception as err:
+        print("沒有可沿用的譯名快取：", err)
+    rows = [r for _, rs in groups for r in rs]
+    todo = [r for r in rows if r["pmid"] not in cache]
+    token = os.environ.get("MODELS_TOKEN")
+    if todo and not token:
+        print(f"未設定 MODELS_TOKEN，{len(todo)} 篇維持英文")
+    elif todo:
+        for i in range(0, len(todo), 10):
+            batch = todo[i:i + 10]
+            body = {"model": MODELS_NAME, "temperature": 0, "response_format": {"type": "json_object"},
+                    "messages": [{"role": "system", "content": TR_PROMPT},
+                                 {"role": "user", "content": json.dumps({r["pmid"]: r["title"] for r in batch}, ensure_ascii=False)}]}
+            try:
+                req = urllib.request.Request(MODELS_URL, data=json.dumps(body).encode("utf-8"),
+                                             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                                                      "Accept": "application/vnd.github+json", "User-Agent": "aging-site-build"})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    out = json.loads(json.load(r)["choices"][0]["message"]["content"])
+                for r in batch:
+                    zh = out.get(r["pmid"])
+                    if isinstance(zh, str) and zh.strip() and re.search(r"[一-鿿]", zh):
+                        cache[r["pmid"]] = zh.strip()
+            except Exception as err:
+                detail = err.read()[:300].decode("utf-8", "replace") if hasattr(err, "read") else ""
+                print("翻譯失敗：", err, detail)
+    for r in rows:
+        r["zh"] = cache.get(r["pmid"])
+    print(f"譯名：{sum(1 for r in rows if r['zh'])}/{len(rows)}")
+    return {r["pmid"]: r["zh"] for r in rows if r["zh"]}
+
+
 def latest_html(groups, now):
     e = html.escape
     parts = [f"""<section class="intro"><h1>最新研究</h1>
-<p>PubMed 最近 {PM_DAYS} 天新收錄、與抗老生活習慣有關的人體研究（隨機對照試驗、系統性回顧、統合分析、世代研究）。清單由程式每天自動檢索，<b>未經作者逐篇閱讀或核對</b>，篇名保留英文原文；研究品質不一，請點進 PubMed 看摘要與全文再判斷。經過核對與解讀的內容請看<a href="../">文章</a>。</p>
+<p>PubMed 最近 {PM_DAYS} 天新收錄、與抗老生活習慣有關的人體研究（隨機對照試驗、系統性回顧、統合分析、世代研究）。清單由程式每天自動檢索，<b>未經作者逐篇閱讀或核對</b>；中文篇名是 AI 機器翻譯，未經人工校對，以下方英文原文為準。研究品質不一，請點進 PubMed 看摘要與全文再判斷。經過核對與解讀的內容請看<a href="../">文章</a>。</p>
 <p class="stamp">更新：{now.year} 年 {now.month} 月 {now.day} 日 {now:%H:%M}（台北時間）</p></section>"""]
     if groups is None:
         parts.append('<p>這次更新時無法連上 PubMed，清單暫時無法顯示，下次自動更新時會再試。</p>')
@@ -197,7 +242,8 @@ def latest_html(groups, now):
             parts.append('<p class="none">最近沒有符合條件的新研究。</p>')
             continue
         parts.append('<ul class="papers">' + "".join(
-            f'<li><a href="https://pubmed.ncbi.nlm.nih.gov/{r["pmid"]}/" target="_blank" rel="noopener" lang="en">{e(r["title"])}</a>'
+            f'<li><a href="https://pubmed.ncbi.nlm.nih.gov/{r["pmid"]}/" target="_blank" rel="noopener"'
+            + (f'>{e(r["zh"])}</a><span class="orig" lang="en">{e(r["title"])}</span>' if r.get("zh") else f' lang="en">{e(r["title"])}</a>') +
             f'<span class="meta"><b>{r["kind"]}</b>・<span lang="en">{e(r["journal"])}</span>・{r["date"]}・PMID {r["pmid"]}</span></li>'
             for r in rows) + "</ul>")
     return "\n".join(parts)
@@ -294,6 +340,8 @@ def build():
         print("PubMed 檢索失敗：", err)
         groups = None
     (OUT / "latest").mkdir(exist_ok=True)
+    titles = translate_titles(groups) if groups else {}
+    (OUT / "latest" / "titles.json").write_text(json.dumps(titles, ensure_ascii=False, indent=0), encoding="utf-8")
     (OUT / "latest" / "index.html").write_text(
         page(f"最新研究｜{SITE_NAME}", f"PubMed 最近 {PM_DAYS} 天新收錄的抗老相關人體研究清單，每天自動更新。",
              f"{SITE_URL}/latest/", latest_html(groups, now), 1), encoding="utf-8")

@@ -14,6 +14,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  models: read
 
 concurrency:
   group: pages
@@ -33,6 +34,7 @@ jobs:
       - run: python build.py
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          MODELS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

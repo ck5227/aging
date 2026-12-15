@@ -36,6 +36,7 @@ main > h2 { font-size: 21px; margin: 38px 0 0; padding-bottom: 8px; border-botto
 .papers li { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .papers a { display: block; font-size: 16px; line-height: 1.55; text-decoration: none; font-weight: 600; }
 .papers a:hover { text-decoration: underline; }
+.papers .orig { display: block; color: var(--mute); font-size: 14px; line-height: 1.5; margin-top: 3px; }
 .papers .meta { display: block; color: var(--mute); font-size: 13px; line-height: 1.6; margin-top: 4px; }
 .papers .meta b { color: var(--ink); font-weight: 600; }
 .none { color: var(--mute); font-size: 15px; }
