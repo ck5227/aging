@@ -11,6 +11,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .brand { font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: .02em; }
 .tag { color: var(--mute); font-size: 14px; }
+.menu { margin-left: auto; display: flex; gap: 18px; font-size: 15px; }
+.menu a { text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
 main { padding-top: 34px; padding-bottom: 48px; }
 
 .intro h1 { font-size: 32px; line-height: 1.35; margin: 0 0 12px; letter-spacing: .01em; }
@@ -24,6 +27,18 @@ main { padding-top: 34px; padding-bottom: 48px; }
 .posts .x { display: block; color: var(--mute); font-size: 15px; line-height: 1.7; }
 .posts a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
 
+.intro .stamp { font-size: 13px; margin-top: -18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.chips a { border: 1px solid var(--line); border-radius: 999px; padding: 2px 14px; font-size: 14px; text-decoration: none; }
+.chips a:hover { border-color: var(--ink); }
+main > h2 { font-size: 21px; margin: 38px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--ink); scroll-margin-top: 16px; }
+.papers { list-style: none; margin: 0; padding: 0; }
+.papers li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.papers a { display: block; font-size: 16px; line-height: 1.55; text-decoration: none; font-weight: 600; }
+.papers a:hover { text-decoration: underline; }
+.papers .meta { display: block; color: var(--mute); font-size: 13px; line-height: 1.6; margin-top: 4px; }
+.papers .meta b { color: var(--ink); font-weight: 600; }
+.none { color: var(--mute); font-size: 15px; }
 article .date { margin: 0 0 6px; }
 article h1 { font-size: 29px; line-height: 1.45; margin: 0 0 26px; }
 article h2 { font-size: 21px; line-height: 1.5; margin: 40px 0 10px; }

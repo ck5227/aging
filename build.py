@@ -114,6 +114,95 @@ def fetch_posts():
     return posts
 
 
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+PM_DAYS, PM_MAX = 30, 10
+PM_AGE = '("older adults"[tiab] OR "older people"[tiab] OR aging[ti] OR ageing[ti] OR elderly[tiab] OR "middle-aged"[tiab] OR longevity[tiab])'
+PM_DESIGN = ('(randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt] OR randomized[ti] OR randomised[ti] '
+             'OR "meta-analysis"[ti] OR "systematic review"[ti] OR "cohort study"[ti])')
+PM_NOT = ('NOT (mice[tiab] OR mouse[tiab] OR rats[tiab] OR murine[tiab] OR "in vitro"[tiab] OR protocol[ti] OR correction[ti] '
+          'OR retracted publication[pt] OR published erratum[pt] OR comment[pt] OR letter[pt] OR editorial[pt])')
+PM_TOPICS = [
+    ("運動", '(exercise[ti] OR "physical activity"[ti] OR "resistance training"[ti] OR walking[ti] OR "strength training"[ti])', True),
+    ("營養", '(diet[ti] OR dietary[ti] OR protein[ti] OR nutrition[ti] OR supplementation[ti] OR "vitamin D"[ti] OR "omega-3"[ti])', True),
+    ("睡眠", '(sleep[ti] OR insomnia[ti] OR napping[ti])', True),
+    ("皮膚", '("skin aging"[tiab] OR "skin ageing"[tiab] OR photoaging[tiab] OR photoageing[tiab] OR sunscreen[ti] OR wrinkles[tiab])', False),
+    ("日常活力", '(frailty[ti] OR "healthy aging"[ti] OR "healthy ageing"[ti] OR healthspan[tiab] OR "biological age"[tiab] '
+                 'OR "epigenetic age"[tiab] OR fatigue[ti] OR sarcopenia[ti])', True),
+]
+PM_TYPES = [("Meta-Analysis", "統合分析"), ("Network Meta-Analysis", "統合分析"), ("Systematic Review", "系統性回顧"),
+            ("Randomized Controlled Trial", "隨機對照試驗"), ("Clinical Trial", "臨床試驗"), ("Observational Study", "觀察性研究"),
+            ("Review", "回顧")]
+SKIP_TYPES = {"Published Erratum", "Comment", "Letter", "Editorial", "Retracted Publication", "Retraction of Publication"}
+
+
+def eutils(endpoint, params):
+    import time
+    import urllib.parse
+    params = dict(params, retmode="json", tool="aging-site-build")
+    req = urllib.request.Request(EUTILS + endpoint + "?" + urllib.parse.urlencode(params), headers={"User-Agent": "aging-site-build"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.load(r)
+            time.sleep(0.5)
+            return data
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(3)
+
+
+def fetch_pubmed():
+    """每個主題抓最近 PM_DAYS 天新進 PubMed 的研究；同一篇只出現在第一個符合的主題。"""
+    seen, groups = set(), []
+    for name, query, need_age in PM_TOPICS:
+        term = f"{query} AND {PM_AGE} AND {PM_DESIGN} {PM_NOT}" if need_age else f"{query} AND {PM_DESIGN} {PM_NOT}"
+        ids = eutils("esearch.fcgi", {"db": "pubmed", "term": term, "reldate": PM_DAYS, "datetype": "edat", "retmax": PM_MAX * 3})["esearchresult"]["idlist"]
+        ids = [i for i in ids if i not in seen]
+        rows = []
+        if ids:
+            res = eutils("esummary.fcgi", {"db": "pubmed", "id": ",".join(ids)})["result"]
+            for i in ids:
+                x = res.get(i) or {}
+                types = set(x.get("pubtype") or [])
+                title = (x.get("title") or "").strip()
+                if not title or types & SKIP_TYPES:
+                    continue
+                low = title.lower()
+                kind = next((zh for en, zh in PM_TYPES if en in types), None)
+                if not kind:
+                    kind = ("統合分析" if "meta-analysis" in low else "系統性回顧" if "systematic review" in low
+                            else "隨機對照試驗" if "randomi" in low else "世代研究" if "cohort" in low else "研究")
+                rows.append({"pmid": i, "title": title, "journal": x.get("source") or "", "kind": kind,
+                             "date": (x.get("sortpubdate") or "")[:10].replace("/", "-")})
+                seen.add(i)
+                if len(rows) >= PM_MAX:
+                    break
+        groups.append((name, rows))
+    return groups
+
+
+def latest_html(groups, now):
+    e = html.escape
+    parts = [f"""<section class="intro"><h1>最新研究</h1>
+<p>PubMed 最近 {PM_DAYS} 天新收錄、與抗老生活習慣有關的人體研究（隨機對照試驗、系統性回顧、統合分析、世代研究）。清單由程式每天自動檢索，<b>未經作者逐篇閱讀或核對</b>，篇名保留英文原文；研究品質不一，請點進 PubMed 看摘要與全文再判斷。經過核對與解讀的內容請看<a href="../">文章</a>。</p>
+<p class="stamp">更新：{now.year} 年 {now.month} 月 {now.day} 日 {now:%H:%M}（台北時間）</p></section>"""]
+    if groups is None:
+        parts.append('<p>這次更新時無法連上 PubMed，清單暫時無法顯示，下次自動更新時會再試。</p>')
+        return "\n".join(parts)
+    parts.append('<nav class="chips">' + "".join(f'<a href="#t{n}">{e(name)}</a>' for n, (name, _) in enumerate(groups)) + "</nav>")
+    for n, (name, rows) in enumerate(groups):
+        parts.append(f'<h2 id="t{n}">{e(name)}</h2>')
+        if not rows:
+            parts.append('<p class="none">最近沒有符合條件的新研究。</p>')
+            continue
+        parts.append('<ul class="papers">' + "".join(
+            f'<li><a href="https://pubmed.ncbi.nlm.nih.gov/{r["pmid"]}/" target="_blank" rel="noopener" lang="en">{e(r["title"])}</a>'
+            f'<span class="meta"><b>{r["kind"]}</b>・<span lang="en">{e(r["journal"])}</span>・{r["date"]}・PMID {r["pmid"]}</span></li>'
+            for r in rows) + "</ul>")
+    return "\n".join(parts)
+
+
 def page(title, description, canonical, body, depth, jsonld=None, og_type="website"):
     up = "../" * depth
     e = html.escape
@@ -136,7 +225,8 @@ def page(title, description, canonical, body, depth, jsonld=None, og_type="websi
 <link rel="stylesheet" href="{up}assets/style.css">{ld}
 </head>
 <body>
-<header class="top"><a class="brand" href="{up or './'}">{SITE_NAME}</a><span class="tag">{TAGLINE}</span></header>
+<header class="top"><a class="brand" href="{up or './'}">{SITE_NAME}</a><span class="tag">{TAGLINE}</span>
+<nav class="menu"><a href="{up or './'}">文章</a><a href="{up}latest/">最新研究</a></nav></header>
 <main>
 {body}
 </main>
@@ -194,10 +284,22 @@ def build():
     (OUT / "index.html").write_text(page(f"{SITE_NAME}｜{TAGLINE}", INTRO, SITE_URL + "/", home, 0, ld), encoding="utf-8")
     (OUT / "404.html").write_text(page(f"找不到頁面｜{SITE_NAME}", "找不到這個頁面。", SITE_URL + "/",
                                        f'<section class="intro"><h1>找不到這個頁面</h1><p><a href="{SITE_URL}/">回到所有文章</a></p></section>', 0)
-                                  .replace('href="assets/', f'href="{SITE_URL}/assets/').replace('<a class="brand" href="./">', f'<a class="brand" href="{SITE_URL}/">'),
+                                  .replace('href="assets/', f'href="{SITE_URL}/assets/').replace('href="./"', f'href="{SITE_URL}/"').replace('href="latest/"', f'href="{SITE_URL}/latest/"'),
                                   encoding="utf-8")
 
+    now = datetime.now(TAIPEI)
+    try:
+        groups = fetch_pubmed()
+    except Exception as err:  # PubMed 連不上時不讓整站建置失敗
+        print("PubMed 檢索失敗：", err)
+        groups = None
+    (OUT / "latest").mkdir(exist_ok=True)
+    (OUT / "latest" / "index.html").write_text(
+        page(f"最新研究｜{SITE_NAME}", f"PubMed 最近 {PM_DAYS} 天新收錄的抗老相關人體研究清單，每天自動更新。",
+             f"{SITE_URL}/latest/", latest_html(groups, now), 1), encoding="utf-8")
+
     urls = [f"<url><loc>{SITE_URL}/</loc><lastmod>{posts[0]['updated'].date().isoformat()}</lastmod></url>"]
+    urls.append(f"<url><loc>{SITE_URL}/latest/</loc><lastmod>{now.date().isoformat()}</lastmod></url>")
     urls += [f"<url><loc>{SITE_URL}/{p['path']}</loc><lastmod>{p['updated'].date().isoformat()}</lastmod></url>" for p in posts]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
