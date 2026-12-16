@@ -245,7 +245,7 @@ def highlight_box(h):
 <p class="pt">{e(h["point"])}</p>
 <p><b>你可以這樣做</b>{e(h["todo"])}</p>
 <p><b>要保留的地方</b></p><ul>{cav}</ul>
-<p class="ck"><b>查核</b>{e(h["check"])}（{int(y)} 年 {int(m)} 月 {int(d)} 日，AI 對照原始論文查核，未經醫師逐篇簽核）</p>
+<p class="ck"><b>查核</b>{e(h["check"])}（{int(y)} 年 {int(m)} 月 {int(d)} 日，{'AI 自動對照 PubMed 摘要查核' if h.get('auto') else 'AI 對照原始論文查核'}，未經醫師逐篇簽核）</p>
 <p class="ck">判決看「有沒有用」，星星看「這個結論有多可靠」，最多 4 顆。</p>
 </aside>"""
 
