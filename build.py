@@ -220,6 +220,36 @@ def latest_html(groups, now):
     return "\n".join(parts)
 
 
+HIGHLIGHTS = ROOT / "highlights.json"
+
+
+def load_highlights():
+    try:
+        return json.loads(HIGHLIGHTS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def verdict_html(h):
+    n = max(0, min(4, int(h.get("stars", 0))))
+    return (f'<span class="verdict">{html.escape(h["verdict"])}</span>'
+            f'<span class="stars" aria-label="可信度 {n} 顆星，最多 4 顆">{"★" * n}{"☆" * (4 - n)}</span>')
+
+
+def highlight_box(h):
+    e = html.escape
+    y, m, d = h["checked"].split("-")
+    cav = "".join(f"<li>{e(c)}</li>" for c in h.get("caveats", []))
+    return f"""<aside class="key" aria-label="重點">
+<p class="v">{verdict_html(h)}</p>
+<p class="pt">{e(h["point"])}</p>
+<p><b>你可以這樣做</b>{e(h["todo"])}</p>
+<p><b>要保留的地方</b></p><ul>{cav}</ul>
+<p class="ck"><b>查核</b>{e(h["check"])}（{int(y)} 年 {int(m)} 月 {int(d)} 日，AI 對照原始論文查核，未經醫師逐篇簽核）</p>
+<p class="ck">判決看「有沒有用」，星星看「這個結論有多可靠」，最多 4 顆。</p>
+</aside>"""
+
+
 def page(title, description, canonical, body, depth, jsonld=None, og_type="website"):
     up = "../" * depth
     e = html.escape
@@ -265,8 +295,10 @@ def build():
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
+    hl = load_highlights()
     items = []
     for i, p in enumerate(posts):
+        h = hl.get(p["path"])
         url = f"{SITE_URL}/{p['path']}"
         d = p["published"]
         nav = []
@@ -277,6 +309,7 @@ def build():
         body = f"""<article>
 <p class="date"><time datetime="{d.date().isoformat()}">{d.year} 年 {d.month} 月 {d.day} 日</time></p>
 <h1>{html.escape(p['title'])}</h1>
+{highlight_box(h) if h else ''}
 {p['body']}
 </article>
 <nav class="pager">{''.join(nav)}</nav>
@@ -291,7 +324,7 @@ def build():
         f.write_text(page(f"{p['title']}｜{SITE_NAME}", p["excerpt"], url, body, 2, ld, "article"), encoding="utf-8")
         items.append(f"""<li><a href="{p['path']}"><span class="date">{d.year}.{d.month:02d}.{d.day:02d}</span>
 <span class="t">{html.escape(p['title'])}</span>
-<span class="x">{html.escape(p['excerpt'])}</span></a></li>""")
+{'<span class="v">' + verdict_html(h) + '</span>' if h else ''}<span class="x">{html.escape(h['point'] if h else p['excerpt'])}</span></a></li>""")
 
     home = f"""<section class="intro"><h1>{TAGLINE}</h1><p>{INTRO}</p></section>
 <ul class="posts">
