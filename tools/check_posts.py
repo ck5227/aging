@@ -184,6 +184,9 @@ def review(claude, post, abst):
 
 def save(hl, message):
     build.HIGHLIGHTS.write_text(json.dumps(hl, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if "--no-push" in sys.argv:
+        print("（--no-push：只寫檔，不提交）")
+        return
     git("add", "highlights.json")
     c = git("commit", "-q", "-m", message)
     if c.returncode:
