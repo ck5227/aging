@@ -266,8 +266,8 @@ def highlight_box(h):
 <p><b>你可以這樣做</b>{e(h["todo"])}</p>
 <p><b>要保留的地方</b></p><ul>{cav}</ul>
 {srs}
-<p class="ck"><b>查核</b>{e(h["check"])}（{int(y)} 年 {int(m)} 月 {int(d)} 日，{src}，未經醫師逐篇簽核）</p>
-<p class="ck">判決看「有沒有用」，星星看「這個結論有多可靠」，最多 4 顆。</p>
+<details class="ck"><summary>查核紀錄（{int(y)} 年 {int(m)} 月 {int(d)} 日，{src}，未經醫師逐篇簽核）</summary><p>{e(h["check"])}</p>
+<p>判決看「有沒有用」，星星看「這個結論有多可靠」，最多 4 顆。</p></details>
 </aside>"""
 
 
@@ -347,7 +347,20 @@ def build():
 <span class="t">{html.escape(p['title'])}</span>
 {'<span class="v">' + verdict_html(h) + '</span>' if h else ''}<span class="x">{html.escape(h['point'] if h else p['excerpt'])}</span></a></li>""")
 
+    groups = []
+    for v in ["有幫助", "好像有幫助", "還不確定", "沒有幫助", "可能有害"]:
+        links = []
+        for p in posts:
+            h = hl.get(p["path"])
+            if h and h.get("subject") and h["verdict"] == v:
+                n = max(0, min(4, int(h.get("stars", 0))))
+                links.append(f'<a href="{p["path"]}">{html.escape(h["subject"])}<span class="stars" aria-label="可信度 {n} 顆星">{"★" * n}{"☆" * (4 - n)}</span></a>')
+        if links:
+            groups.append(f'<div><h3>{v}</h3>{"".join(links)}</div>')
+    overview = (f'<section class="overview" aria-label="判決總覽"><h2>一眼看判決</h2>{"".join(groups)}'
+                '<p class="ck">判決看「有沒有用」，星星看「這個結論有多可靠」，最多 4 顆。AI 對照原始論文整理，未經醫師逐篇簽核。</p></section>') if groups else ""
     home = f"""<section class="intro"><h1>{TAGLINE}</h1><p>{INTRO}</p></section>
+{overview}
 <ul class="posts">
 {chr(10).join(items)}
 </ul>"""

@@ -81,3 +81,15 @@ footer p { margin: 0 0 6px; }
 .key .ck { font-size: 13px; color: var(--mute); line-height: 1.7; }
 .subj { margin-right: 10px; font-size: 15px; font-weight: 600; }
 .key .sn { margin-top: -6px; font-size: 15px; }
+.overview { margin: 0 0 34px; padding: 18px 20px 8px; border: 1px solid var(--ink); }
+.overview h2 { margin: 0 0 12px; font-size: 18px; }
+.overview div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 10px 0; border-top: 1px solid var(--line); }
+.overview h3 { margin: 0; flex: 0 0 6.5em; font-size: 15px; }
+.overview a { font-size: 16px; text-decoration: none; border-bottom: 1px solid var(--line); }
+.overview a:hover { border-color: var(--ink); }
+.overview .stars { margin-left: 6px; font-size: 12px; color: var(--mute); }
+.overview .ck { margin: 10px 0 8px; font-size: 13px; color: var(--mute); line-height: 1.7; }
+@media (max-width: 520px) { .overview h3 { flex-basis: 100%; } }
+.key details.ck { margin: 0 0 12px; }
+.key details.ck summary { cursor: pointer; }
+.key details.ck p { margin: 8px 0 0; font-size: 13px; color: var(--mute); line-height: 1.7; }
