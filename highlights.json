@@ -11,7 +11,25 @@
   ],
   "check": "文中數字和兩篇原始論文相符。2012 年研究的線上發表日，PubMed 記為 2012 年 2 月 28 日，文章寫的 4 月 11 日是期刊引用日期，不影響結論。",
   "checked": "2026-12-16",
-  "subject": "久坐時起來走動"
+  "subject": "久坐時起來走動",
+  "sr": {
+   "items": [
+    {
+     "pmid": "42646264",
+     "year": 2026,
+     "says": "納入 25 篇隨機交叉試驗（23 個獨立族群），對象是健康成人。打斷久坐後，血糖和胰島素有小幅但顯著的下降，三酸甘油酯則沒有差別。證據確定性低。"
+    },
+    {
+     "pmid": "35147898",
+     "year": 2022,
+     "says": "納入 7 項單日的隨機交叉試驗，受試者多為過重或肥胖。久坐時穿插輕度走動，餐後血糖和胰島素都比一直坐著明顯降低，效果也比只站起來好。"
+    }
+   ],
+   "agree": "一致",
+   "note": "兩篇都支持走動能降低餐後血糖和胰島素，但都只看單日的短期反應，沒有回答能不能預防糖尿病。",
+   "checked": "2026-12-23",
+   "query": "(\"breaking up sitting\"[tiab] OR \"interrupting sitting\"[tiab] OR \"interrupted sitting\"[tiab] OR \"sitting interruption\"[tiab] OR \"sedentary breaks\"[tiab] OR \"break in sedentary time\"[tiab] OR \"breaks in sedentary time\"[tiab] OR \"short walking breaks\"[tiab] OR \"light-intensity walking breaks\"[tiab] OR \"activity breaks\"[tiab] OR \"physical activity breaks\"[tiab] OR \"walking breaks\"[tiab] OR \"standing breaks\"[tiab]) AND (\"postprandial glucose\"[tiab] OR \"postprandial glycemia\"[tiab] OR \"postprandial glycaemia\"[tiab] OR \"postprandial insulin\"[tiab] OR \"postprandial glycemic\"[tiab] OR \"blood glucose\"[tiab] OR \"glycemic control\"[tiab] OR \"glucose\"[tiab] OR \"insulin\"[tiab] OR \"insulin response\"[tiab] OR \"glycemic response\"[tiab] OR \"glucose response\"[tiab])"
+  }
  },
  "2026/12/blog-post_674.html": {
   "verdict": "還不確定",
@@ -26,13 +44,26 @@
   ],
   "check": "文中數字和兩篇原始論文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "超加工食品讓人吃不飽"
+  "subject": "超加工食品讓人吃不飽",
+  "sr": {
+   "items": [
+    {
+     "pmid": "42746678",
+     "year": 2026,
+     "says": "納入 10 項隨機試驗。超加工組熱量攝取傾向較高，但是否顯著要看分析方法；體重增加較多，飽足感沒有差別。結果可能來自食物熱量密度較高，證據確定性低。"
+    }
+   ],
+   "agree": "一致",
+   "note": "同樣看到多吃、變重，但飽足感沒有差別，也不支持「感覺不到飽」的解釋。",
+   "checked": "2026-12-23",
+   "query": "(\"ultra-processed food\"[tiab] OR \"ultraprocessed food\"[tiab] OR \"ultra-processed foods\"[tiab] OR \"ultra-processed diet\"[tiab] OR \"highly processed food\"[tiab] OR \"processed food\"[tiab] OR \"NOVA\"[tiab]) AND (\"energy intake\"[tiab] OR \"calorie intake\"[tiab] OR \"food intake\"[tiab] OR \"energy consumption\"[tiab] OR \"body weight\"[tiab] OR \"weight gain\"[tiab] OR \"satiety\"[tiab] OR \"appetite\"[tiab] OR \"overeating\"[tiab])"
+  }
  },
  "2026/12/blog-post_14.html": {
   "verdict": "可能有害",
   "stars": 2,
   "point": "一次吃下 400 毫克咖啡因，即使在睡前 4 到 6 小時，儀器量到的睡眠也少了約 50 分鐘到 1 小時多。換成 100 毫克，在睡前 4 小時以上沒有測到差別。",
-  "todo": "先看標示算出一次喝進多少毫克，再看離睡覺還有幾小時。量大的那一杯盡量往早上移。",
+  "todo": "先看標示算出一次喝進多少毫克，再看離睡覺還有幾小時。量大的那一杯盡量往早上移；容易睡不好的人，一般的一杯也盡量在中午前喝完。",
   "caveats": [
    "兩項試驗各 12 人、23 人，新試驗全是年輕男性，沒有女性和長輩",
    "2013 年試驗睡前 6 小時的結果只有儀器量到；睡眠日記少 41 分鐘，未達統計顯著（文章沒有寫到這一點）",
@@ -41,7 +72,20 @@
   ],
   "check": "文中數字和兩篇原始論文全文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "下午喝大量咖啡因"
+  "subject": "下午喝大量咖啡因",
+  "sr": {
+   "items": [
+    {
+     "pmid": "36870101",
+     "year": 2023,
+     "says": "納入 24 項研究。咖啡因讓整晚睡眠少了 45 分鐘，睡眠效率降低 7%，深睡也變少。作者建議一杯咖啡（107 毫克）至少在睡前 8.8 小時喝完。"
+    }
+   ],
+   "agree": "部分一致",
+   "note": "這篇統合分析認為一杯咖啡（107 毫克）也要在睡前 8.8 小時前喝完，比本文引用的試驗「100 毫克在睡前 4 小時沒測到差別」更保守。",
+   "checked": "2026-12-23",
+   "query": "(caffeine[tiab] OR coffee[tiab] OR caffeinated[tiab] OR \"caffeine intake\"[tiab] OR \"caffeine consumption\"[tiab]) AND (sleep[tiab] OR \"sleep duration\"[tiab] OR \"sleep quality\"[tiab] OR \"total sleep time\"[tiab] OR \"sleep latency\"[tiab] OR \"sleep efficiency\"[tiab] OR insomnia[tiab] OR polysomnography[tiab] OR actigraphy[tiab])"
+  }
  },
  "2026/12/70-400.html": {
   "verdict": "有幫助",
@@ -56,7 +100,14 @@
   ],
   "check": "文中數字和原始論文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "有人帶的規律運動"
+  "subject": "有人帶的規律運動",
+  "sr": {
+   "items": [],
+   "agree": "",
+   "note": "",
+   "checked": "2026-12-23",
+   "query": "(exercise[tiab] OR \"physical activity\"[tiab] OR \"exercise training\"[tiab] OR \"exercise intervention\"[tiab] OR \"physical training\"[tiab] OR \"resistance training\"[tiab] OR \"aerobic exercise\"[tiab] OR \"walking program\"[tiab]) AND (\"mobility limitation\"[tiab] OR \"mobility disability\"[tiab] OR \"mobility impairment\"[tiab] OR \"walking ability\"[tiab] OR \"walking speed\"[tiab] OR \"gait speed\"[tiab] OR \"walking capacity\"[tiab] OR \"physical function\"[tiab] OR \"physical performance\"[tiab] OR \"functional decline\"[tiab] OR \"functional capacity\"[tiab])"
+  }
  },
  "2026/12/blog-post_12.html": {
   "verdict": "有幫助",
@@ -71,7 +122,14 @@
   ],
   "check": "文中數字和原始論文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "每天擦防曬"
+  "subject": "每天擦防曬",
+  "sr": {
+   "items": [],
+   "agree": "",
+   "note": "",
+   "checked": "2026-12-23",
+   "query": "(sunscreen[tiab] OR sunscreens[tiab] OR \"sun protection\"[tiab] OR photoprotection[tiab] OR \"topical photoprotection\"[tiab] OR \"broad-spectrum sunscreen\"[tiab] OR \"daily sunscreen\"[tiab] OR \"sunscreen use\"[tiab] OR \"sunscreen application\"[tiab] OR \"beta-carotene\"[tiab]) AND (photoaging[tiab] OR \"photo-aging\"[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR \"photodamage\"[tiab] OR \"photodamaged skin\"[tiab] OR wrinkle*[tiab] OR \"solar elastosis\"[tiab] OR \"actinic damage\"[tiab])"
+  }
  },
  "2026/12/blog-post.html": {
   "verdict": "還不確定",
@@ -86,7 +144,14 @@
   ],
   "check": "文中說法和兩篇原始論文的摘要相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "刻意吃八分飽"
+  "subject": "刻意吃八分飽",
+  "sr": {
+   "items": [],
+   "agree": "",
+   "note": "",
+   "checked": "2026-12-23",
+   "query": "(\"caloric restriction\"[tiab] OR \"calorie restriction\"[tiab] OR \"energy restriction\"[tiab] OR \"dietary restriction\"[tiab] OR \"reduced caloric intake\"[tiab] OR \"hara hachi bu\"[tiab] OR \"eating until 80% full\"[tiab]) AND (longevity[tiab] OR lifespan[tiab] OR \"life span\"[tiab] OR \"life expectancy\"[tiab] OR mortality[tiab] OR \"all-cause mortality\"[tiab] OR \"survival\"[tiab] OR centenarian*[tiab])"
+  }
  },
  "2026/12/blog-post_16.html": {
   "verdict": "好像有幫助",
@@ -102,7 +167,20 @@
   "check": "第二篇的人數、年齡、7 天基準期、14 天介入、30→60→120 分鐘、腕戴式紀錄器和 p＝0.021 都和摘要相符。第一篇的 12 人、14 天、四小時和 25.65、15.75 分鐘，第二篇的 27.4、18.2 分鐘和總睡眠時間沒有組間差異，摘要都沒有這些內容，無法核對。沒有發現錯誤，但第二篇摘要提到的睡眠效率改善（p＝0.014）文章沒有寫。",
   "checked": "2026-12-17",
   "auto": true,
-  "subject": "睡前少用手機"
+  "subject": "睡前少用手機",
+  "sr": {
+   "items": [
+    {
+     "pmid": "36638702",
+     "year": 2023,
+     "says": "納入 42 項中高品質觀察性研究，對象為 16 到 25 歲。使用手機等數位媒體跟睡得較短、睡眠品質較差有關，夜間用手機也跟較晚上床有關。因果方向仍無法確定。"
+    }
+   ],
+   "agree": "部分一致",
+   "note": "觀察性研究只顯示睡前用手機跟睡不好有關，沒有直接試驗減少使用能不能縮短入睡時間。",
+   "checked": "2026-12-23",
+   "query": "(smartphone[tiab] OR mobile phone[tiab] OR cell phone[tiab] OR screen time[tiab] OR screen use[tiab] OR electronic device[tiab] OR electronic media[tiab] OR bedtime screen[tiab] OR light-emitting[tiab] OR tablet[tiab] OR digital device[tiab]) AND (sleep onset[tiab] OR sleep latency[tiab] OR sleep onset latency[tiab] OR time to fall asleep[tiab] OR falling asleep[tiab] OR sleep quality[tiab] OR sleep[tiab])"
+  }
  },
  "2026/12/blog-post_17.html": {
   "verdict": "好像有幫助",
@@ -118,7 +196,25 @@
   "check": "68 人、各 34 人、250 毫升、7.7/5.2、16 人和約 5 毫米汞柱都和摘要相符。不過摘要把主要結果寫成與安慰劑比較，文章說成「比自己的起始值低」，說法可能不準確。64 人完成、15 人完成、日夜都降、121.4/115.8/116.4 和隨早餐喝，摘要都沒有，無法核對；但 121.4 減兩款讀值的差距，和摘要的 5.63、4.98 大致相符。",
   "checked": "2026-12-18",
   "auto": true,
-  "subject": "喝甜菜根汁"
+  "subject": "喝甜菜根汁",
+  "sr": {
+   "items": [
+    {
+     "pmid": "39069465",
+     "year": 2024,
+     "says": "納入 11 項隨機試驗、349 位高血壓患者。甜菜根汁讓診間收縮壓平均降 5.31 毫米汞柱，舒張壓和 24 小時血壓沒有明顯差異。異質性中到高，證據確定性低。"
+    },
+    {
+     "pmid": "35369064",
+     "year": 2022,
+     "says": "納入 7 項隨機試驗、218 位高血壓患者。甜菜根汁的硝酸鹽讓收縮壓降 4.95 毫米汞柱，舒張壓沒有明顯下降。證據確定性中等。"
+    }
+   ],
+   "agree": "部分一致",
+   "note": "兩篇都支持收縮壓下降約 5 毫米汞柱。但較新的回顧發現 24 小時血壓沒有明顯差異，和文章引用的主試驗不同。",
+   "checked": "2026-12-23",
+   "query": "(beetroot[tiab] OR \"beet root\"[tiab] OR \"beetroot juice\"[tiab] OR \"red beet\"[tiab] OR \"beet juice\"[tiab] OR \"dietary nitrate\"[tiab] OR \"nitrate-rich\"[tiab] OR \"inorganic nitrate\"[tiab] OR \"nitrate supplementation\"[tiab]) AND (\"blood pressure\"[tiab] OR hypertension[tiab] OR hypertensive[tiab] OR \"systolic pressure\"[tiab] OR \"diastolic pressure\"[tiab] OR \"arterial pressure\"[tiab])"
+  }
  },
  "2026/12/blog-post_18.html": {
   "verdict": "還不確定",
@@ -150,7 +246,25 @@
   "check": "以下說法都和摘要相符：24 人各 12 人、60 階、一天 3 次、間隔 1 到 4 小時、每週 3 天共 6 週；23 人分成 7、8、8 人、共 48 次、每次 3 回 20 秒衝刺加休息 2 分鐘、兩組訓練差異不顯著。摘要沒有以下數字，無法核對：峰值攝氧量 1,834→1,918 和 1,844→1,740 毫升、4.6%、跑步秒數、暖身 3 分鐘、早午晚各一次、每週 4 天，以及「校正起始值」的說法。沒有發現明顯錯誤。",
   "checked": "2026-12-21",
   "auto": true,
-  "subject": "分次快爬樓梯"
+  "subject": "分次快爬樓梯",
+  "sr": {
+   "items": [
+    {
+     "pmid": "41057224",
+     "year": 2026,
+     "says": "納入 11 項隨機試驗、414 人。不常運動的成人一天做幾次 5 分鐘內的短運動，心肺耐力明顯進步（g=1.37）。證據確定性中等，但各研究結果差異大（I2=71.4%）。"
+    },
+    {
+     "pmid": "40814152",
+     "year": 2025,
+     "says": "納入 12 項隨機試驗和 2 項非隨機試驗，共 483 名成人。把短時間高強度運動穿插在日常中，最大攝氧量有進步（SMD=1.43）。不過多數試驗有偏誤疑慮。"
+    }
+   ],
+   "agree": "一致",
+   "note": "兩篇都支持分次短運動能提升心肺耐力，方向一致。但納入的是各種短運動，不只爬樓梯。",
+   "checked": "2026-12-23",
+   "query": "(\"stair climbing\"[tiab] OR \"stair-climbing\"[tiab] OR \"stair climb\"[tiab] OR \"stair training\"[tiab] OR \"exercise snacks\"[tiab] OR \"exercise snack\"[tiab] OR \"high-intensity interval training\"[tiab] OR \"interval training\"[tiab] OR \"short bouts\"[tiab] OR \"brief intermittent exercise\"[tiab] OR \"vigorous intermittent lifestyle physical activity\"[tiab]) AND (\"cardiorespiratory fitness\"[tiab] OR \"aerobic fitness\"[tiab] OR \"peak oxygen uptake\"[tiab] OR \"maximal oxygen uptake\"[tiab] OR \"VO2max\"[tiab] OR \"VO2peak\"[tiab] OR \"cardiorespiratory endurance\"[tiab] OR \"aerobic capacity\"[tiab])"
+  }
  },
  "2026/12/blog-post_21.html": {
   "verdict": "好像有幫助",
@@ -166,7 +280,20 @@
   "check": "人數、分組、劑量、1.53 與 1.73 次、24% 比 26%、54% 比 36%，還有發表日期，都和摘要相符，沒有發現錯誤。169 人完成、Vital Food Processors 資助、主要結果要求每週至少多一次，以及方法段劑量不一致，摘要都沒有寫，無法核對。",
   "checked": "2026-12-22",
   "auto": true,
-  "subject": "每天吃兩顆奇異果"
+  "subject": "每天吃兩顆奇異果",
+  "sr": {
+   "items": [
+    {
+     "pmid": "37905980",
+     "year": 2024,
+     "says": "納入 23 項研究、1714 人，其中奇異果 7 項。奇異果比洋車前子每週多排便 0.36 次。作者認為水果可能改善部分便祕結果，但相關證據還很少。"
+    }
+   ],
+   "agree": "一致",
+   "note": "鮮果有幫助、萃取補充品沒效，方向和文章相同；但這裡是跟洋車前子比，差距比文章寫的小。",
+   "checked": "2026-12-23",
+   "query": "(kiwifruit[tiab] OR kiwi fruit[tiab] OR kiwifruit extract[tiab] OR Actinidia[tiab] OR Actinidia deliciosa[tiab] OR Actinidia chinensis[tiab]) AND (constipation[tiab] OR functional constipation[tiab] OR chronic constipation[tiab] OR irritable bowel syndrome[tiab] OR IBS-C[tiab] OR bowel function[tiab] OR spontaneous bowel movement*[tiab] OR defecation[tiab] OR bowel movement*[tiab])"
+  }
  },
  "2026/12/blog-post_22.html": {
   "verdict": "好像有幫助",
@@ -182,6 +309,19 @@
   "check": "32 人、四種安排、醒後 5／30／60／240 分鐘測量、只有 30 分鐘午睡改善記憶、44 人和 20 秒追蹤，都和摘要相符。平均約 26 歲、18 至 27 歲、23 人和 21 人、約 4 和 6 分鐘、p＝0.019 和數字符號配對作業，摘要沒有這些數字或細節，無法核對；沒有發現錯誤。",
   "checked": "2026-12-23",
   "auto": true,
-  "subject": "短午睡後留緩衝"
+  "subject": "短午睡後留緩衝",
+  "sr": {
+   "items": [
+    {
+     "pmid": "34639511",
+     "year": 2021,
+     "says": "納入 11 項研究、381 人，幾乎都在實驗室做。午睡後認知表現變好，但剛醒的睡眠慣性期結果互相矛盾，午睡長短不影響表現。"
+    }
+   ],
+   "agree": "部分一致",
+   "note": "這篇回顧也看到剛醒時表現不穩定，但沒發現睡多久有影響，也沒分析睡多深。",
+   "checked": "2026-12-23",
+   "query": "(nap[tiab] OR napping[tiab] OR \"daytime sleep\"[tiab] OR \"short sleep\"[tiab] OR \"sleep duration\"[tiab] OR \"sleep stage\"[tiab] OR \"slow wave sleep\"[tiab] OR \"deep sleep\"[tiab] OR \"sleep deprivation\"[tiab]) AND (\"sleep inertia\"[tiab] OR grogginess[tiab] OR drowsiness[tiab] OR \"post-sleep\"[tiab] OR \"post-awakening\"[tiab] OR \"working memory\"[tiab] OR \"cognitive performance\"[tiab] OR alertness[tiab] OR vigilance[tiab] OR \"cognitive function\"[tiab])"
+  }
  }
 }
