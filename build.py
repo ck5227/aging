@@ -115,7 +115,7 @@ def fetch_posts():
 
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-PM_DAYS, PM_MAX = 30, 10
+PM_DAYS, PM_MAX = 30, 8
 PM_AGE = '("older adults"[tiab] OR "older people"[tiab] OR aging[ti] OR ageing[ti] OR elderly[tiab] OR "middle-aged"[tiab] OR longevity[tiab])'
 PM_DESIGN = ('(randomized controlled trial[pt] OR meta-analysis[pt] OR systematic review[pt] OR randomized[ti] OR randomised[ti] '
              'OR "meta-analysis"[ti] OR "systematic review"[ti] OR "cohort study"[ti])')
@@ -132,6 +132,12 @@ PM_TOPICS = [
 PM_TYPES = [("Meta-Analysis", "統合分析"), ("Network Meta-Analysis", "統合分析"), ("Systematic Review", "系統性回顧"),
             ("Randomized Controlled Trial", "隨機對照試驗"), ("Clinical Trial", "臨床試驗"), ("Observational Study", "觀察性研究"),
             ("Review", "回顧")]
+PM_SCORE = {"統合分析": 3, "系統性回顧": 3, "隨機對照試驗": 3, "臨床試驗": 1, "世代研究": 1, "觀察性研究": 1}
+# 篇名出現這些字，多半是特定疾病族群、預測模型或方法學研究，和一般人的日常抗老關係較遠
+PM_OFF = re.compile(r"predict|validat|\bmodel|machine learning|artificial intelligence|nomogram|\bindex\b|\bscores?\b|biomarker|"
+                    r"hospitali[sz]ed|inpatient|intensive care|\bicu\b|\bburn|copd|pulmonary|cancer|tumou?r|stroke|dialysis|kidney disease|"
+                    r"heart failure|surg|operative|laser|injection|filler|parkinson|covid|\bhiv\b|pilot|feasibility|scoping|"
+                    r"bibliometric|polymorphism|mendelian|umbrella|institutionali[sz]ed|nursing home", re.I)
 SKIP_TYPES = {"Published Erratum", "Comment", "Letter", "Editorial", "Retracted Publication", "Retraction of Publication"}
 
 
@@ -153,31 +159,34 @@ def eutils(endpoint, params):
 
 
 def fetch_pubmed():
-    """每個主題抓最近 PM_DAYS 天新進 PubMed 的研究；同一篇只出現在第一個符合的主題。"""
+    """每個主題抓最近 PM_DAYS 天新進 PubMed 的研究，依研究設計與切題程度排序後取前 PM_MAX 篇；同一篇只出現在第一個符合的主題。"""
     seen, groups = set(), []
     for name, query, need_age in PM_TOPICS:
         term = f"{query} AND {PM_AGE} AND {PM_DESIGN} {PM_NOT}" if need_age else f"{query} AND {PM_DESIGN} {PM_NOT}"
-        ids = eutils("esearch.fcgi", {"db": "pubmed", "term": term, "reldate": PM_DAYS, "datetype": "edat", "retmax": PM_MAX * 3})["esearchresult"]["idlist"]
+        ids = eutils("esearch.fcgi", {"db": "pubmed", "term": term, "reldate": PM_DAYS, "datetype": "edat", "retmax": 60})["esearchresult"]["idlist"]
         ids = [i for i in ids if i not in seen]
         rows = []
         if ids:
             res = eutils("esummary.fcgi", {"db": "pubmed", "id": ",".join(ids)})["result"]
-            for i in ids:
+            for n, i in enumerate(ids):
                 x = res.get(i) or {}
                 types = set(x.get("pubtype") or [])
                 title = (x.get("title") or "").strip()
                 if not title or types & SKIP_TYPES:
                     continue
                 low = title.lower()
-                kind = next((zh for en, zh in PM_TYPES if en in types), None)
+                kind = ("統合分析" if "meta-analy" in low else "系統性回顧" if "systematic review" in low else None)
+                kind = kind or next((zh for en, zh in PM_TYPES if en in types), None)
                 if not kind:
-                    kind = ("統合分析" if "meta-analysis" in low else "系統性回顧" if "systematic review" in low
-                            else "隨機對照試驗" if "randomi" in low else "世代研究" if "cohort" in low else "研究")
-                rows.append({"pmid": i, "title": title, "journal": x.get("source") or "", "kind": kind,
+                    kind = "隨機對照試驗" if "randomi" in low else "世代研究" if "cohort" in low else "研究"
+                score = PM_SCORE.get(kind, 0) - (3 if PM_OFF.search(title) else 0)
+                if score < 1:
+                    continue
+                rows.append({"pmid": i, "title": title, "journal": x.get("source") or "", "kind": kind, "score": score, "n": n,
                              "date": (x.get("sortpubdate") or "")[:10].replace("/", "-")})
-                seen.add(i)
-                if len(rows) >= PM_MAX:
-                    break
+        rows.sort(key=lambda r: (-r["score"], r["n"]))
+        rows = rows[:PM_MAX]
+        seen.update(r["pmid"] for r in rows)
         groups.append((name, rows))
     return groups
 
@@ -232,7 +241,8 @@ def load_highlights():
 
 def verdict_html(h):
     n = max(0, min(4, int(h.get("stars", 0))))
-    return (f'<span class="verdict">{html.escape(h["verdict"])}</span>'
+    subj = f'<span class="subj">{html.escape(h["subject"])}</span>' if h.get("subject") else ""
+    return (f'{subj}<span class="verdict">{html.escape(h["verdict"])}</span>'
             f'<span class="stars" aria-label="可信度 {n} 顆星，最多 4 顆">{"★" * n}{"☆" * (4 - n)}</span>')
 
 
@@ -240,12 +250,23 @@ def highlight_box(h):
     e = html.escape
     y, m, d = h["checked"].split("-")
     cav = "".join(f"<li>{e(c)}</li>" for c in h.get("caveats", []))
+    sr = h.get("sr") or {}
+    srs = ""
+    if sr.get("items"):
+        lis = "".join(f'<li>{e(i["says"])}（{int(i["year"])} 年，<a href="https://pubmed.ncbi.nlm.nih.gov/{e(i["pmid"])}/" rel="noopener">PMID {e(i["pmid"])}</a>）</li>'
+                      for i in sr["items"])
+        tail = f'<p class="sn">和本文判決{e(sr["agree"])}。{e(sr.get("note", ""))}</p>' if sr.get("agree") else ""
+        srs = f'<p><b>較新的統合分析怎麼說</b></p><ul>{lis}</ul>{tail}'
+    src = "AI 對照原始論文查核"
+    if h.get("auto"):
+        src = "AI 自動對照 PubMed 摘要與開放全文查核" if h.get("fulltext") else "AI 自動對照 PubMed 摘要查核"
     return f"""<aside class="key" aria-label="重點">
 <p class="v">{verdict_html(h)}</p>
 <p class="pt">{e(h["point"])}</p>
 <p><b>你可以這樣做</b>{e(h["todo"])}</p>
 <p><b>要保留的地方</b></p><ul>{cav}</ul>
-<p class="ck"><b>查核</b>{e(h["check"])}（{int(y)} 年 {int(m)} 月 {int(d)} 日，{'AI 自動對照 PubMed 摘要查核' if h.get('auto') else 'AI 對照原始論文查核'}，未經醫師逐篇簽核）</p>
+{srs}
+<p class="ck"><b>查核</b>{e(h["check"])}（{int(y)} 年 {int(m)} 月 {int(d)} 日，{src}，未經醫師逐篇簽核）</p>
 <p class="ck">判決看「有沒有用」，星星看「這個結論有多可靠」，最多 4 顆。</p>
 </aside>"""
 

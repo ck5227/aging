@@ -79,3 +79,5 @@ footer p { margin: 0 0 6px; }
 .key b { display: block; font-size: 13px; color: var(--mute); font-weight: 600; letter-spacing: .04em; }
 .key ul { margin: -8px 0 12px; padding-left: 20px; font-size: 15px; line-height: 1.8; }
 .key .ck { font-size: 13px; color: var(--mute); line-height: 1.7; }
+.subj { margin-right: 10px; font-size: 15px; font-weight: 600; }
+.key .sn { margin-top: -6px; font-size: 15px; }
