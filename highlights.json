@@ -230,7 +230,25 @@
   "check": "受試人數、年齡、每天 1,000 毫克、12 週、複方成分和發表日期都和摘要相符。目測分數 3.23、3.19、2.81、3.15、R3z 67.98 和 74.38、醫師評分 2.76 到 2.62 與 p 值，摘要沒有這些數字，無法核對；2018 年的「女性」「魚尾紋」和 2026 年 Blackmores 資助並提供飲品，摘要也沒寫到，摘要只顯示有一位作者來自 Blackmores Institute。",
   "checked": "2026-12-19",
   "auto": true,
-  "subject": "喝膠原蛋白"
+  "subject": "喝膠原蛋白",
+  "sr": {
+   "items": [
+    {
+     "pmid": "40324552",
+     "year": 2025,
+     "says": "納入 23 項隨機試驗、1474 人。整體來看皺紋有改善，但沒拿藥廠資助的研究和高品質研究都看不到效果，作者認為目前沒有臨床證據支持。"
+    },
+    {
+     "pmid": "33742704",
+     "year": 2021,
+     "says": "納入 19 項隨機試驗、1125 人，九成五是女性。跟安慰劑比，喝 90 天水解膠原蛋白，皺紋、彈性和保濕都比較好。"
+    }
+   ],
+   "agree": "部分一致",
+   "note": "2025 年回顧發現高品質研究看不到效果，支持「還不確定」；2021 年回顧則認為能減少皺紋。",
+   "checked": "2026-12-23",
+   "query": "(collagen[tiab] OR \"collagen peptide\"[tiab] OR \"collagen peptides\"[tiab] OR \"collagen supplement\"[tiab] OR \"collagen supplementation\"[tiab] OR \"oral collagen\"[tiab] OR \"hydrolyzed collagen\"[tiab] OR \"hydrolysed collagen\"[tiab] OR \"collagen hydrolysate\"[tiab]) AND (wrinkle[tiab] OR wrinkles[tiab] OR \"crow's feet\"[tiab] OR \"skin wrinkling\"[tiab] OR \"facial wrinkles\"[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR \"skin roughness\"[tiab] OR \"skin elasticity\"[tiab] OR \"skin appearance\"[tiab])"
+  }
  },
  "2026/12/blog-post_20.html": {
   "verdict": "好像有幫助",
