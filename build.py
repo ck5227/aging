@@ -238,6 +238,36 @@ def latest_html(groups, now):
     return "\n".join(parts)
 
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+_WORD = {w: i for i, w in enumerate(_ONES)}
+_WORD.update({t: 20 + 10 * i for i, t in enumerate(_TENS)})
+
+
+def numbers(text):
+    """文字裡出現的數字集合（字串）；英文寫成單字的數字（seventy-four、one hundred and five）也算進去，供防呆比對用。"""
+    found = set(re.findall(r"\d+(?:\.\d+)?", text.replace(",", "")))
+    total = part = None
+    for w in re.findall(r"[a-z]+|[^a-z]+", text.lower()):
+        if w in _WORD:
+            part = (part or 0) + _WORD[w]
+        elif w == "hundred" and part:
+            total, part = (total or 0) + part * 100, None
+        elif w == "and" and total is not None and part is None:
+            continue
+        elif w.strip(" -") == "" and (part is not None or total is not None):
+            continue
+        else:
+            if part is not None or total is not None:
+                found.add(str((total or 0) + (part or 0)))
+                if total and part:
+                    found.add(str(part))
+            total = part = None
+    if part is not None or total is not None:
+        found.add(str((total or 0) + (part or 0)))
+    return found
+
+
 HIGHLIGHTS = ROOT / "highlights.json"
 
 

@@ -81,8 +81,7 @@ def fulltexts(abst):
     return out
 
 
-def numbers(s):
-    return set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
+numbers = build.numbers
 
 
 def ask(claude, prompt, payload, model):

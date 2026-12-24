@@ -28,8 +28,7 @@ SUM_PROMPT = ("你是嚴謹的醫學編輯。輸入是數篇研究的 PubMed 摘
               "摘要沒有結果（例如只有背景、或根本沒有摘要）的那一篇，值給空字串。只輸出一個 JSON 物件（鍵為 PMID，值為那一句話），不要其他文字。")
 
 
-def numbers(s):
-    return set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
+numbers = build.numbers
 
 
 def fetch_abstracts(pmids):
