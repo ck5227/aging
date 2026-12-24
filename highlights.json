@@ -100,14 +100,7 @@
   ],
   "check": "文中數字和原始論文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "有人帶的規律運動",
-  "sr": {
-   "items": [],
-   "agree": "",
-   "note": "",
-   "checked": "2026-12-23",
-   "query": "(exercise[tiab] OR \"physical activity\"[tiab] OR \"exercise training\"[tiab] OR \"exercise intervention\"[tiab] OR \"physical training\"[tiab] OR \"resistance training\"[tiab] OR \"aerobic exercise\"[tiab] OR \"walking program\"[tiab]) AND (\"mobility limitation\"[tiab] OR \"mobility disability\"[tiab] OR \"mobility impairment\"[tiab] OR \"walking ability\"[tiab] OR \"walking speed\"[tiab] OR \"gait speed\"[tiab] OR \"walking capacity\"[tiab] OR \"physical function\"[tiab] OR \"physical performance\"[tiab] OR \"functional decline\"[tiab] OR \"functional capacity\"[tiab])"
-  }
+  "subject": "有人帶的規律運動"
  },
  "2026/12/blog-post_12.html": {
   "verdict": "有幫助",
@@ -122,14 +115,7 @@
   ],
   "check": "文中數字和原始論文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "每天擦防曬",
-  "sr": {
-   "items": [],
-   "agree": "",
-   "note": "",
-   "checked": "2026-12-23",
-   "query": "(sunscreen[tiab] OR sunscreens[tiab] OR \"sun protection\"[tiab] OR photoprotection[tiab] OR \"topical photoprotection\"[tiab] OR \"broad-spectrum sunscreen\"[tiab] OR \"daily sunscreen\"[tiab] OR \"sunscreen use\"[tiab] OR \"sunscreen application\"[tiab] OR \"beta-carotene\"[tiab]) AND (photoaging[tiab] OR \"photo-aging\"[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR \"photodamage\"[tiab] OR \"photodamaged skin\"[tiab] OR wrinkle*[tiab] OR \"solar elastosis\"[tiab] OR \"actinic damage\"[tiab])"
-  }
+  "subject": "每天擦防曬"
  },
  "2026/12/blog-post.html": {
   "verdict": "還不確定",
@@ -144,14 +130,7 @@
   ],
   "check": "文中說法和兩篇原始論文的摘要相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "刻意吃八分飽",
-  "sr": {
-   "items": [],
-   "agree": "",
-   "note": "",
-   "checked": "2026-12-23",
-   "query": "(\"caloric restriction\"[tiab] OR \"calorie restriction\"[tiab] OR \"energy restriction\"[tiab] OR \"dietary restriction\"[tiab] OR \"reduced caloric intake\"[tiab] OR \"hara hachi bu\"[tiab] OR \"eating until 80% full\"[tiab]) AND (longevity[tiab] OR lifespan[tiab] OR \"life span\"[tiab] OR \"life expectancy\"[tiab] OR mortality[tiab] OR \"all-cause mortality\"[tiab] OR \"survival\"[tiab] OR centenarian*[tiab])"
-  }
+  "subject": "刻意吃八分飽"
  },
  "2026/12/blog-post_16.html": {
   "subject": "睡前少用發光螢幕",
@@ -383,13 +362,6 @@
   "fulltext": [
    "PMC13750279",
    "PMC4960454"
-  ],
-  "sr": {
-   "items": [],
-   "agree": "",
-   "note": "",
-   "checked": "2026-12-24",
-   "query": "(\"tai chi\"[tiab] OR \"tai ji\"[tiab] OR taiji[tiab] OR taichi[tiab] OR \"tai chi chuan\"[tiab] OR taijiquan[tiab] OR baduanjin[tiab] OR \"ba duan jin\"[tiab] OR qigong[tiab] OR \"qi gong\"[tiab] OR \"mind-body exercise\"[tiab] OR \"mind-body exercises\"[tiab] OR \"traditional Chinese exercise\"[tiab] OR \"traditional Chinese exercises\"[tiab]) AND (pain[tiab] OR painful[tiab] OR analgesia[tiab] OR WOMAC[tiab] OR \"Western Ontario and McMaster\"[tiab]) "
-  }
+  ]
  }
 }
