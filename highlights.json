@@ -100,7 +100,14 @@
   ],
   "check": "文中數字和原始論文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "有人帶的規律運動"
+  "subject": "有人帶的規律運動",
+  "sr": {
+   "items": [],
+   "agree": "",
+   "note": "",
+   "checked": "2026-12-24",
+   "query": "(\"supervised exercise\"[tiab] OR \"supervised physical activity\"[tiab] OR \"supervised training\"[tiab] OR \"structured exercise\"[tiab] OR \"structured physical activity\"[tiab] OR \"exercise program\"[tiab] OR \"exercise programs\"[tiab] OR \"exercise programme\"[tiab] OR \"exercise programmes\"[tiab] OR \"exercise training\"[tiab] OR \"exercise intervention\"[tiab] OR \"exercise interventions\"[tiab] OR \"physical activity program\"[tiab] OR \"physical activity intervention\"[tiab] OR \"physical activity interventions\"[tiab] OR \"group exercise\"[tiab]) AND (\"mobility disability\"[tiab] OR \"mobility limitation\"[tiab] OR \"mobility limitations\"[tiab] OR \"mobility impairment\"[tiab] OR \"walking ability\"[tiab] OR \"walking capacity\"[tiab] OR \"400-m walk\"[tiab] OR \"400 m walk\"[tiab] OR \"400-meter walk\"[tiab] OR \"ability to walk\"[tiab] OR \"walking disability\"[tiab])"
+  }
  },
  "2026/12/blog-post_12.html": {
   "verdict": "有幫助",
@@ -115,7 +122,20 @@
   ],
   "check": "文中數字和原始論文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "每天擦防曬"
+  "subject": "每天擦防曬",
+  "sr": {
+   "items": [
+    {
+     "pmid": "34698024",
+     "year": 2021,
+     "says": "納入 5 項對照或隨機對照試驗，每項 28 到 1,621 人。其中 2 項看光老化，擦防曬的組別都明顯減少。作者提醒，現有證據仍然有限。"
+    }
+   ],
+   "agree": "一致",
+   "note": "回顧中 2 項光老化試驗都顯示防曬有幫助，方向與文章相同，但試驗數少，也沒有評估 β-胡蘿蔔素。",
+   "checked": "2026-12-24",
+   "query": "(sunscreen*[tiab] OR \"sun screen\"[tiab] OR \"sun screens\"[tiab] OR \"sunscreening agents\"[tiab] OR \"sun protection factor\"[tiab] OR \"broad-spectrum photoprotection\"[tiab] OR \"topical photoprotection\"[tiab] OR sunblock*[tiab]) AND (photoaging[tiab] OR photoageing[tiab] OR \"photo-aging\"[tiab] OR \"photo-ageing\"[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR \"cutaneous aging\"[tiab] OR \"cutaneous ageing\"[tiab] OR photodamage*[tiab] OR \"photo-damage\"[tiab] OR \"actinic damage\"[tiab] OR wrinkle*[tiab])"
+  }
  },
  "2026/12/blog-post.html": {
   "verdict": "還不確定",
@@ -130,7 +150,14 @@
   ],
   "check": "文中說法和兩篇原始論文的摘要相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "刻意吃八分飽"
+  "subject": "刻意吃八分飽",
+  "sr": {
+   "items": [],
+   "agree": "",
+   "note": "",
+   "checked": "2026-12-24",
+   "query": "(\"hara hachi bu\"[tiab] OR \"hara hachi bun me\"[tiab] OR \"calorie restriction\"[tiab] OR \"caloric restriction\"[tiab] OR \"energy restriction\"[tiab] OR \"calorie restricted\"[tiab] OR \"caloric restricted\"[tiab] OR \"energy restricted\"[tiab]) AND (longevity[tiab] OR lifespan[tiab] OR \"life span\"[tiab] OR \"life expectancy\"[tiab] OR mortality[tiab] OR survival[tiab])"
+  }
  },
  "2026/12/blog-post_16.html": {
   "subject": "睡前少用發光螢幕",
@@ -362,6 +389,24 @@
   "fulltext": [
    "PMC13750279",
    "PMC4960454"
-  ]
+  ],
+  "sr": {
+   "items": [
+    {
+     "pmid": "32954819",
+     "year": 2021,
+     "says": "納入 16 項隨機試驗、986 人，練太極的人膝痛、僵硬和活動功能都有改善，也沒有通報相關不良事件。但主要結果的證據品質只有低到中等。"
+    },
+    {
+     "pmid": "39312376",
+     "year": 2024,
+     "says": "納入 29 項研究，其中太極 15 項、八段錦 7 項。比較幾種傳統功法，太極的減痛效果排第一，八段錦改善僵硬排第一。這是間接比較的排名。"
+    }
+   ],
+   "agree": "一致",
+   "note": "回顧也認為太極能減輕膝痛，但證據品質只有低到中等，說「好像有幫助」很恰當。這兩篇摘要沒有提到和物理治療的比較。",
+   "checked": "2026-12-24",
+   "query": "(\"tai chi\"[tiab] OR \"tai ji\"[tiab] OR taiji[tiab] OR taichi[tiab] OR \"tai chi chuan\"[tiab] OR taijiquan[tiab]) AND (pain[tiab] OR painful[tiab] OR analgesia[tiab] OR analgesic[tiab] OR WOMAC[tiab]) AND (\"knee osteoarthritis\"[tiab] OR \"knee osteoarthritides\"[tiab] OR \"osteoarthritis of the knee\"[tiab] OR \"osteoarthritis of knee\"[tiab] OR \"knee OA\"[tiab] OR KOA[tiab] OR gonarthrosis[tiab] OR \"knee arthritis\"[tiab] OR \"degenerative knee\"[tiab])"
+  }
  }
 }
