@@ -30,7 +30,8 @@
    "checked": "2026-12-23",
    "query": "(\"breaking up sitting\"[tiab] OR \"interrupting sitting\"[tiab] OR \"interrupted sitting\"[tiab] OR \"sitting interruption\"[tiab] OR \"sedentary breaks\"[tiab] OR \"break in sedentary time\"[tiab] OR \"breaks in sedentary time\"[tiab] OR \"short walking breaks\"[tiab] OR \"light-intensity walking breaks\"[tiab] OR \"activity breaks\"[tiab] OR \"physical activity breaks\"[tiab] OR \"walking breaks\"[tiab] OR \"standing breaks\"[tiab]) AND (\"postprandial glucose\"[tiab] OR \"postprandial glycemia\"[tiab] OR \"postprandial glycaemia\"[tiab] OR \"postprandial insulin\"[tiab] OR \"postprandial glycemic\"[tiab] OR \"blood glucose\"[tiab] OR \"glycemic control\"[tiab] OR \"glucose\"[tiab] OR \"insulin\"[tiab] OR \"insulin response\"[tiab] OR \"glycemic response\"[tiab] OR \"glucose response\"[tiab])"
   },
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_674.html": {
   "verdict": "還不確定",
@@ -59,7 +60,8 @@
    "checked": "2026-12-23",
    "query": "(\"ultra-processed food\"[tiab] OR \"ultraprocessed food\"[tiab] OR \"ultra-processed foods\"[tiab] OR \"ultra-processed diet\"[tiab] OR \"highly processed food\"[tiab] OR \"processed food\"[tiab] OR \"NOVA\"[tiab]) AND (\"energy intake\"[tiab] OR \"calorie intake\"[tiab] OR \"food intake\"[tiab] OR \"energy consumption\"[tiab] OR \"body weight\"[tiab] OR \"weight gain\"[tiab] OR \"satiety\"[tiab] OR \"appetite\"[tiab] OR \"overeating\"[tiab])"
   },
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_14.html": {
   "verdict": "可能有害",
@@ -89,7 +91,9 @@
    "query": "(caffeine[tiab] OR coffee[tiab] OR caffeinated[tiab] OR \"caffeine intake\"[tiab] OR \"caffeine consumption\"[tiab]) AND (sleep[tiab] OR \"sleep duration\"[tiab] OR \"sleep quality\"[tiab] OR \"total sleep time\"[tiab] OR \"sleep latency\"[tiab] OR \"sleep efficiency\"[tiab] OR insomnia[tiab] OR polysomnography[tiab] OR actigraphy[tiab])"
   },
   "adjusted": "依統合分析調整：原本只評「一次 400 毫克」，改為涵蓋一般一杯咖啡；可信度由 2 顆星改為 3 顆星，因為結論來自合併 24 項研究的統合分析，不再只靠兩項小型試驗。本文引用的試驗中 100 毫克在睡前 4 小時沒測到差別，和統合分析不同，以統合分析為準。",
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24",
+  "audit_note": "複查時 2013 年試驗只取得摘要，日記 41 分鐘一項無法由複查確認；該數字是先前人工對照全文確認的。"
  },
  "2026/12/70-400.html": {
   "verdict": "有幫助",
@@ -111,7 +115,8 @@
    "note": "",
    "checked": "2026-12-24",
    "query": "(\"supervised exercise\"[tiab] OR \"supervised physical activity\"[tiab] OR \"supervised training\"[tiab] OR \"structured exercise\"[tiab] OR \"structured physical activity\"[tiab] OR \"exercise program\"[tiab] OR \"exercise programs\"[tiab] OR \"exercise programme\"[tiab] OR \"exercise programmes\"[tiab] OR \"exercise training\"[tiab] OR \"exercise intervention\"[tiab] OR \"exercise interventions\"[tiab] OR \"physical activity program\"[tiab] OR \"physical activity intervention\"[tiab] OR \"physical activity interventions\"[tiab] OR \"group exercise\"[tiab]) AND (\"mobility disability\"[tiab] OR \"mobility limitation\"[tiab] OR \"mobility limitations\"[tiab] OR \"mobility impairment\"[tiab] OR \"walking ability\"[tiab] OR \"walking capacity\"[tiab] OR \"400-m walk\"[tiab] OR \"400 m walk\"[tiab] OR \"400-meter walk\"[tiab] OR \"ability to walk\"[tiab] OR \"walking disability\"[tiab])"
-  }
+  },
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_12.html": {
   "verdict": "有幫助",
@@ -140,7 +145,8 @@
    "checked": "2026-12-24",
    "query": "(sunscreen*[tiab] OR \"sun screen\"[tiab] OR \"sun screens\"[tiab] OR \"sunscreening agents\"[tiab] OR \"sun protection factor\"[tiab] OR \"broad-spectrum photoprotection\"[tiab] OR \"topical photoprotection\"[tiab] OR sunblock*[tiab]) AND (photoaging[tiab] OR photoageing[tiab] OR \"photo-aging\"[tiab] OR \"photo-ageing\"[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR \"cutaneous aging\"[tiab] OR \"cutaneous ageing\"[tiab] OR photodamage*[tiab] OR \"photo-damage\"[tiab] OR \"actinic damage\"[tiab] OR wrinkle*[tiab])"
   },
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post.html": {
   "verdict": "還不確定",
@@ -162,7 +168,8 @@
    "note": "",
    "checked": "2026-12-24",
    "query": "(\"hara hachi bu\"[tiab] OR \"hara hachi bun me\"[tiab] OR \"calorie restriction\"[tiab] OR \"caloric restriction\"[tiab] OR \"energy restriction\"[tiab] OR \"calorie restricted\"[tiab] OR \"caloric restricted\"[tiab] OR \"energy restricted\"[tiab]) AND (longevity[tiab] OR lifespan[tiab] OR \"life span\"[tiab] OR \"life expectancy\"[tiab] OR mortality[tiab] OR survival[tiab])"
-  }
+  },
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_16.html": {
   "subject": "睡前少用發光螢幕",
@@ -195,7 +202,8 @@
    "checked": "2026-12-23",
    "query": "(smartphone[tiab] OR mobile phone[tiab] OR cell phone[tiab] OR screen time[tiab] OR screen use[tiab] OR electronic device[tiab] OR electronic media[tiab] OR bedtime screen[tiab] OR light-emitting[tiab] OR tablet[tiab] OR digital device[tiab]) AND (sleep onset[tiab] OR sleep latency[tiab] OR sleep onset latency[tiab] OR time to fall asleep[tiab] OR falling asleep[tiab] OR sleep quality[tiab] OR sleep[tiab])"
   },
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_17.html": {
   "subject": "喝甜菜根汁降血壓",
@@ -206,7 +214,7 @@
   "caveats": [
    "高血壓試驗只做四週，作者自己也說時間太短，不能推論長期控壓，也不能推論中風或心臟病會變少。",
    "高血壓試驗停喝兩週後，血壓就開始回升，效果要持續喝才看得到（文章沒有寫到這一點）。",
-   "健康成人試驗裡，三組的舒張壓沒有差異。第七天喝之前，只有其中一款甜菜根汁的收縮壓明顯低於安慰劑（文章沒有寫到這一點）。",
+   "健康成人試驗裡，三組的舒張壓沒有差異（文章沒有寫到這一點）。",
    "健康成人試驗在兩小時和五小時之間安排了兩小時騎車，所以五小時的血壓沒有納入分析。血壓結果屬於探索性分析，沒有校正多重比較（文章沒有寫到這一點）。"
   ],
   "check": "這次對照的是兩篇研究的摘要加全文。文章的數字都和來源相符，包括 68 人各半用藥、250 毫升、64 人完成、7.7／5.2 毫米汞柱、16 人中 15 人完成、121.4／115.8／116.4 毫米汞柱、早餐前差約 5，以及兩篇的發表日期。小地方：摘要把 7.7／5.2 寫成和安慰劑比，全文寫成和起始值比，文章採用全文的說法。另外文章寫五小時也有檢測，這點沒錯，但血壓其實沒有分析五小時的數據；除此之外沒有發現錯誤。",
@@ -235,7 +243,8 @@
    "query": "(beetroot[tiab] OR \"beet root\"[tiab] OR \"beetroot juice\"[tiab] OR \"red beet\"[tiab] OR \"beet juice\"[tiab] OR \"dietary nitrate\"[tiab] OR \"nitrate-rich\"[tiab] OR \"inorganic nitrate\"[tiab] OR \"nitrate supplementation\"[tiab]) AND (\"blood pressure\"[tiab] OR hypertension[tiab] OR hypertensive[tiab] OR \"systolic pressure\"[tiab] OR \"diastolic pressure\"[tiab] OR \"arterial pressure\"[tiab])"
   },
   "adjusted": "依統合分析調整：重點改以統合分析的結果為主，本文引用的單一試驗比整體證據樂觀。判決和可信度不變（統合分析評定證據確定性低）。",
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_18.html": {
   "subject": "喝膠原蛋白淡化魚尾紋",
@@ -245,7 +254,7 @@
   "todo": "想試的話，用固定光線和表情拍照，自己比較前後。兩項研究都沒有測過停喝後效果能維持多久，也沒有測過喝超過 12 週會怎樣。",
   "caveats": [
    "2018 年試驗有 64 人開始，其中 11 人中途退出，只有 53 人完成；療效只分析完成的人（文章沒有寫到這一點）。",
-   "2018 年試驗用的膠原蛋白胜肽來自 Newtree 公司，作者中也有人任職於 Newtree 和 Jellice，論文卻聲明沒有利益衝突（文章沒有寫到這一點）。",
+   "2018 年試驗用的膠原蛋白胜肽來自 Newtree 公司，作者中也有人任職於 Newtree 和 Jellice。受試者也使用研究單位提供的保養品（文章沒有寫到這一點）。",
    "2026 年試驗四項儀器粗糙度指標中，Ra、Rmax、Rt 三項組間都沒有差異；R3z 在開始時兩組就不太一樣（71.62 對 75.74），比較時用單尾檢定，而且沒有校正起始值（文章沒有寫到這一點）。",
    "2026 年試驗的彈性指標只在第 4 週組間有差異，到第 12 週已經沒有差異；皮膚含水量兩組都上升，組間沒有差別（文章沒有寫到這一點）。"
   ],
@@ -275,7 +284,8 @@
    "query": "(collagen[tiab] OR \"collagen peptide\"[tiab] OR \"collagen peptides\"[tiab] OR \"collagen supplement\"[tiab] OR \"collagen supplementation\"[tiab] OR \"oral collagen\"[tiab] OR \"hydrolyzed collagen\"[tiab] OR \"hydrolysed collagen\"[tiab] OR \"collagen hydrolysate\"[tiab]) AND (wrinkle[tiab] OR wrinkles[tiab] OR \"crow's feet\"[tiab] OR \"skin wrinkling\"[tiab] OR \"facial wrinkles\"[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR \"skin roughness\"[tiab] OR \"skin elasticity\"[tiab] OR \"skin appearance\"[tiab])"
   },
   "adjusted": "依統合分析調整：重點改以統合分析的結果為主。判決和可信度不變。",
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_20.html": {
   "subject": "一天分幾次爬樓梯",
@@ -313,7 +323,8 @@
    "checked": "2026-12-23",
    "query": "(\"stair climbing\"[tiab] OR \"stair-climbing\"[tiab] OR \"stair climb\"[tiab] OR \"stair training\"[tiab] OR \"exercise snacks\"[tiab] OR \"exercise snack\"[tiab] OR \"high-intensity interval training\"[tiab] OR \"interval training\"[tiab] OR \"short bouts\"[tiab] OR \"brief intermittent exercise\"[tiab] OR \"vigorous intermittent lifestyle physical activity\"[tiab]) AND (\"cardiorespiratory fitness\"[tiab] OR \"aerobic fitness\"[tiab] OR \"peak oxygen uptake\"[tiab] OR \"maximal oxygen uptake\"[tiab] OR \"VO2max\"[tiab] OR \"VO2peak\"[tiab] OR \"cardiorespiratory endurance\"[tiab] OR \"aerobic capacity\"[tiab])"
   },
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_21.html": {
   "subject": "每天吃兩顆綠奇異果",
@@ -348,7 +359,8 @@
    "checked": "2026-12-23",
    "query": "(kiwifruit[tiab] OR kiwi fruit[tiab] OR kiwifruit extract[tiab] OR Actinidia[tiab] OR Actinidia deliciosa[tiab] OR Actinidia chinensis[tiab]) AND (constipation[tiab] OR functional constipation[tiab] OR chronic constipation[tiab] OR irritable bowel syndrome[tiab] OR IBS-C[tiab] OR bowel function[tiab] OR spontaneous bowel movement*[tiab] OR defecation[tiab] OR bowel movement*[tiab])"
   },
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_22.html": {
   "subject": "下午小睡一下",
@@ -383,7 +395,8 @@
    "query": "(nap[tiab] OR napping[tiab] OR \"daytime sleep\"[tiab] OR \"short sleep\"[tiab] OR \"sleep duration\"[tiab] OR \"sleep stage\"[tiab] OR \"slow wave sleep\"[tiab] OR \"deep sleep\"[tiab] OR \"sleep deprivation\"[tiab]) AND (\"sleep inertia\"[tiab] OR grogginess[tiab] OR drowsiness[tiab] OR \"post-sleep\"[tiab] OR \"post-awakening\"[tiab] OR \"working memory\"[tiab] OR \"cognitive performance\"[tiab] OR alertness[tiab] OR vigilance[tiab] OR \"cognitive function\"[tiab])"
   },
   "adjusted": "依統合分析調整：判決主題由「午睡約 30 分鐘」改為「下午小睡一下」，因為統合分析沒有發現午睡長短影響表現。判決和可信度不變。",
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  },
  "2026/12/blog-post_23.html": {
   "subject": "規律上課練太極",
@@ -423,6 +436,7 @@
    "query": "(\"tai chi\"[tiab] OR \"tai ji\"[tiab] OR taiji[tiab] OR taichi[tiab] OR \"tai chi chuan\"[tiab] OR taijiquan[tiab]) AND (pain[tiab] OR painful[tiab] OR analgesia[tiab] OR analgesic[tiab] OR WOMAC[tiab]) AND (\"knee osteoarthritis\"[tiab] OR \"knee osteoarthritides\"[tiab] OR \"osteoarthritis of the knee\"[tiab] OR \"osteoarthritis of knee\"[tiab] OR \"knee OA\"[tiab] OR KOA[tiab] OR gonarthrosis[tiab] OR \"knee arthritis\"[tiab] OR \"degenerative knee\"[tiab])"
   },
   "adjusted": "依統合分析調整：可信度由 3 顆星改為 2 顆星，因為統合分析評定主要結果的證據品質只有低到中等。判決不變。",
-  "reconciled": "2026-12-24"
+  "reconciled": "2026-12-24",
+  "verified": "2026-12-24"
  }
 }

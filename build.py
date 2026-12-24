@@ -301,6 +301,8 @@ def highlight_box(h):
     src = "AI 對照原始論文查核"
     if h.get("auto"):
         src = "AI 自動對照 PubMed 摘要與開放全文查核" if h.get("fulltext") else "AI 自動對照 PubMed 摘要查核"
+    if h.get("verified"):
+        src += "，另由第二個 AI 模型獨立複查"
     return f"""<aside class="key" aria-label="重點">
 <p class="v">{verdict_html(h)}</p>
 <p class="pt">{e(h["point"])}</p>
