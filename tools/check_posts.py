@@ -49,12 +49,24 @@ def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
-def abstracts(pmids):
-    url = build.EUTILS + "efetch.fcgi?" + urllib.parse.urlencode(
-        {"db": "pubmed", "id": ",".join(pmids), "rettype": "abstract", "retmode": "text", "tool": "aging-site-build"})
+def fetch(url, timeout=90):
+    """抓 NCBI；每次間隔 0.5 秒，遇到限流或暫時性錯誤最多重試 4 次。"""
     req = urllib.request.Request(url, headers={"User-Agent": "aging-site-build"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        text = r.read().decode("utf-8", "replace")
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read().decode("utf-8", "replace")
+            time.sleep(0.5)
+            return data
+        except Exception:
+            if attempt == 4:
+                raise
+            time.sleep(3 * (attempt + 1))
+
+
+def abstracts(pmids):
+    text = fetch(build.EUTILS + "efetch.fcgi?" + urllib.parse.urlencode(
+        {"db": "pubmed", "id": ",".join(pmids), "rettype": "abstract", "retmode": "text", "tool": "aging-site-build"}))
     if len(text) < 300:
         raise ValueError("摘要內容過短")
     return text
@@ -65,11 +77,7 @@ def fulltexts(abst):
     out = {}
     for pmc in sorted(set(re.findall(r"PMCID:\s*PMC(\d+)", abst)))[:4]:
         try:
-            url = build.EUTILS + "efetch.fcgi?" + urllib.parse.urlencode({"db": "pmc", "id": pmc, "tool": "aging-site-build"})
-            req = urllib.request.Request(url, headers={"User-Agent": "aging-site-build"})
-            with urllib.request.urlopen(req, timeout=90) as r:
-                xml = r.read().decode("utf-8", "replace")
-            time.sleep(0.5)
+            xml = fetch(build.EUTILS + "efetch.fcgi?" + urllib.parse.urlencode({"db": "pmc", "id": pmc, "tool": "aging-site-build"}))
         except Exception:
             continue
         body = re.search(r"<body.*?</body>", xml, re.S)
@@ -220,6 +228,10 @@ def audit(claude, post, h):
         rev = abstracts(ids) if ids else ""
     except Exception as err:
         print(f"  獨立查核抓資料失敗：{err}")
+        return None
+    missing = set(h.get("fulltext") or []) - set(full)
+    if missing:  # 寫重點時看過的全文這次沒抓到：不查，免得把有根據的內容誤判成「來源沒有」
+        print(f"  獨立查核延後（全文暫時抓不到：{'、'.join(sorted(missing))}）")
         return None
     hi = {k: h.get(k, "") for k in ("subject", "verdict", "stars", "point", "todo", "caveats", "adjusted")}
     hi["sr_items"] = [f'PMID {i["pmid"]}：{i["says"]}' for i in (h.get("sr") or {}).get("items", [])]
