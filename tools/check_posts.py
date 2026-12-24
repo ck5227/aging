@@ -304,7 +304,7 @@ def main():
     if not added and not sr_done:
         return
     save(hl, f"重點：新增 {len(added)} 篇，統合分析 {len(sr_done)} 篇")
-    print("已推送。新重點：" + ("；".join(added) or "無") + "。統合分析：" + ("；".join(sr_done) or "無"))
+    print("完成。新重點：" + ("；".join(added) or "無") + "。統合分析：" + ("；".join(sr_done) or "無"))
 
 
 if __name__ == "__main__":
