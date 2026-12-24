@@ -218,7 +218,7 @@ def translate_titles(groups):
 def latest_html(groups, now):
     e = html.escape
     parts = [f"""<section class="intro"><h1>最新研究</h1>
-<p>PubMed 最近 {PM_DAYS} 天新收錄、與抗老生活習慣有關的人體研究（隨機對照試驗、系統性回顧、統合分析、世代研究）。清單由程式每天自動檢索，<b>未經作者逐篇閱讀或核對</b>；中文篇名與每篇下方的一句結論是 AI 依 PubMed 摘要翻譯、整理的，未經人工校對，以英文原文為準。研究品質不一，請點進 PubMed 看摘要與全文再判斷。經過核對與解讀的內容請看<a href="../">文章</a>。</p>
+<p>PubMed 最近 {PM_DAYS} 天新收錄、與抗老生活習慣有關的人體研究（隨機對照試驗、系統性回顧、統合分析、世代研究）。清單由程式每天自動檢索，<b>未經作者逐篇閱讀或核對</b>；中文篇名與每篇下方的一句結論是 AI 依 PubMed 摘要翻譯、整理的；每句結論另由第二個 AI 模型獨立比對摘要，沒通過的不顯示。兩者都未經人工校對，以英文原文為準。研究品質不一，請點進 PubMed 看摘要與全文再判斷。經過核對與解讀的內容請看<a href="../">文章</a>。</p>
 <p class="stamp">更新：{now.year} 年 {now.month} 月 {now.day} 日 {now:%H:%M}（台北時間）</p></section>"""]
     if groups is None:
         parts.append('<p>這次更新時無法連上 PubMed，清單暫時無法顯示，下次自動更新時會再試。</p>')
