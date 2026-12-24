@@ -328,6 +328,10 @@ def page(title, description, canonical, body, depth, jsonld=None, og_type="websi
 <meta property="og:description" content="{e(description, quote=True)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="{SITE_URL}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}assets/style.css">{ld}
 </head>
