@@ -364,5 +364,32 @@
    "checked": "2026-12-23",
    "query": "(nap[tiab] OR napping[tiab] OR \"daytime sleep\"[tiab] OR \"short sleep\"[tiab] OR \"sleep duration\"[tiab] OR \"sleep stage\"[tiab] OR \"slow wave sleep\"[tiab] OR \"deep sleep\"[tiab] OR \"sleep deprivation\"[tiab]) AND (\"sleep inertia\"[tiab] OR grogginess[tiab] OR drowsiness[tiab] OR \"post-sleep\"[tiab] OR \"post-awakening\"[tiab] OR \"working memory\"[tiab] OR \"cognitive performance\"[tiab] OR alertness[tiab] OR vigilance[tiab] OR \"cognitive function\"[tiab])"
   }
+ },
+ "2026/12/blog-post_23.html": {
+  "subject": "規律上課練太極",
+  "verdict": "好像有幫助",
+  "stars": 3,
+  "point": "204 人的試驗中，練太極 12 週，膝痛平均少 167 分（滿分 500），物理治療少 143 分，差距未達統計顯著。另一項試驗中，太極和八段錦的減痛都比只做衛教多。",
+  "todo": "可選有老師帶、能穩定出席的太極或八段錦課。只在家看影片自學的效果，這兩項試驗沒有測過。正在復健的人，先和物理治療師討論。",
+  "caveats": [
+   "參與者都知道自己上哪種課，疼痛又是自己評分，期待可能影響結果。",
+   "八段錦那項試驗只在一家醫院做，分析 116 人，事前沒有正式估算需要多少人；運動組和衛教組每週接觸老師的次數也不同，可能影響差距（文章沒有寫到這一點）。",
+   "和物理治療比較的試驗，第 12 週只有 82% 的人完成評估，第 52 週剩 69%；研究者用不同方法重新分析，結果相近（文章沒有寫到這一點）。",
+   "八段錦那項試驗中，太極組和八段錦組各有 3 人（各 7.5%）出現輕微不適，主要是短暫肌肉痠痛和輕微膝蓋不適，1 到 3 天內緩解，兩項試驗都沒有嚴重不良事件（文章沒有寫到這一點）。"
+  ],
+  "check": "對照的是兩篇摘要加全文，其中八段錦那篇的全文在研究限制段落中斷，兩篇的部分表格也沒有收錄。文章的疼痛分數、信賴區間、總人數、課程安排和發表日期都與來源相符，沒有發現錯誤。太極組 106 人、物理治療組 98 人，來源沒有這個數字，無法核對。",
+  "checked": "2026-12-24",
+  "auto": true,
+  "fulltext": [
+   "PMC13750279",
+   "PMC4960454"
+  ],
+  "sr": {
+   "items": [],
+   "agree": "",
+   "note": "",
+   "checked": "2026-12-24",
+   "query": "(\"tai chi\"[tiab] OR \"tai ji\"[tiab] OR taiji[tiab] OR taichi[tiab] OR \"tai chi chuan\"[tiab] OR taijiquan[tiab] OR baduanjin[tiab] OR \"ba duan jin\"[tiab] OR qigong[tiab] OR \"qi gong\"[tiab] OR \"mind-body exercise\"[tiab] OR \"mind-body exercises\"[tiab] OR \"traditional Chinese exercise\"[tiab] OR \"traditional Chinese exercises\"[tiab]) AND (pain[tiab] OR painful[tiab] OR analgesia[tiab] OR WOMAC[tiab] OR \"Western Ontario and McMaster\"[tiab]) "
+  }
  }
 }
