@@ -29,7 +29,8 @@
    "note": "兩篇都支持走動能降低餐後血糖和胰島素，但都只看單日的短期反應，沒有回答能不能預防糖尿病。",
    "checked": "2026-12-23",
    "query": "(\"breaking up sitting\"[tiab] OR \"interrupting sitting\"[tiab] OR \"interrupted sitting\"[tiab] OR \"sitting interruption\"[tiab] OR \"sedentary breaks\"[tiab] OR \"break in sedentary time\"[tiab] OR \"breaks in sedentary time\"[tiab] OR \"short walking breaks\"[tiab] OR \"light-intensity walking breaks\"[tiab] OR \"activity breaks\"[tiab] OR \"physical activity breaks\"[tiab] OR \"walking breaks\"[tiab] OR \"standing breaks\"[tiab]) AND (\"postprandial glucose\"[tiab] OR \"postprandial glycemia\"[tiab] OR \"postprandial glycaemia\"[tiab] OR \"postprandial insulin\"[tiab] OR \"postprandial glycemic\"[tiab] OR \"blood glucose\"[tiab] OR \"glycemic control\"[tiab] OR \"glucose\"[tiab] OR \"insulin\"[tiab] OR \"insulin response\"[tiab] OR \"glycemic response\"[tiab] OR \"glucose response\"[tiab])"
-  }
+  },
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post_674.html": {
   "verdict": "還不確定",
@@ -57,12 +58,13 @@
    "note": "同樣看到多吃、變重，但飽足感沒有差別，也不支持「感覺不到飽」的解釋。",
    "checked": "2026-12-23",
    "query": "(\"ultra-processed food\"[tiab] OR \"ultraprocessed food\"[tiab] OR \"ultra-processed foods\"[tiab] OR \"ultra-processed diet\"[tiab] OR \"highly processed food\"[tiab] OR \"processed food\"[tiab] OR \"NOVA\"[tiab]) AND (\"energy intake\"[tiab] OR \"calorie intake\"[tiab] OR \"food intake\"[tiab] OR \"energy consumption\"[tiab] OR \"body weight\"[tiab] OR \"weight gain\"[tiab] OR \"satiety\"[tiab] OR \"appetite\"[tiab] OR \"overeating\"[tiab])"
-  }
+  },
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post_14.html": {
   "verdict": "可能有害",
-  "stars": 2,
-  "point": "一次吃下 400 毫克咖啡因，即使在睡前 4 到 6 小時，儀器量到的睡眠也少了約 50 分鐘到 1 小時多。換成 100 毫克，在睡前 4 小時以上沒有測到差別。",
+  "stars": 3,
+  "point": "統合 24 項研究：咖啡因讓整晚睡眠平均少 45 分鐘，深睡也變少；一杯咖啡（107 毫克）建議至少在睡前 8.8 小時喝完。本文引用的試驗裡，400 毫克在睡前 4 到 6 小時吃，少睡約 50 分鐘到 1 小時多。",
   "todo": "先看標示算出一次喝進多少毫克，再看離睡覺還有幾小時。量大的那一杯盡量往早上移；容易睡不好的人，一般的一杯也盡量在中午前喝完。",
   "caveats": [
    "兩項試驗各 12 人、23 人，新試驗全是年輕男性，沒有女性和長輩",
@@ -72,7 +74,7 @@
   ],
   "check": "文中數字和兩篇原始論文全文相符，沒有發現錯誤。",
   "checked": "2026-12-16",
-  "subject": "下午喝大量咖啡因",
+  "subject": "下午喝咖啡因",
   "sr": {
    "items": [
     {
@@ -85,7 +87,9 @@
    "note": "這篇統合分析認為一杯咖啡（107 毫克）也要在睡前 8.8 小時前喝完，比本文引用的試驗「100 毫克在睡前 4 小時沒測到差別」更保守。",
    "checked": "2026-12-23",
    "query": "(caffeine[tiab] OR coffee[tiab] OR caffeinated[tiab] OR \"caffeine intake\"[tiab] OR \"caffeine consumption\"[tiab]) AND (sleep[tiab] OR \"sleep duration\"[tiab] OR \"sleep quality\"[tiab] OR \"total sleep time\"[tiab] OR \"sleep latency\"[tiab] OR \"sleep efficiency\"[tiab] OR insomnia[tiab] OR polysomnography[tiab] OR actigraphy[tiab])"
-  }
+  },
+  "adjusted": "依統合分析調整：原本只評「一次 400 毫克」，改為涵蓋一般一杯咖啡；可信度由 2 顆星改為 3 顆星，因為 24 項研究的方向一致。本文引用的試驗中 100 毫克在睡前 4 小時沒測到差別，和統合分析不同，以統合分析為準。",
+  "reconciled": "2026-12-24"
  },
  "2026/12/70-400.html": {
   "verdict": "有幫助",
@@ -135,7 +139,8 @@
    "note": "回顧中 2 項光老化試驗都顯示防曬有幫助，方向與文章相同，但試驗數少，也沒有評估 β-胡蘿蔔素。",
    "checked": "2026-12-24",
    "query": "(sunscreen*[tiab] OR \"sun screen\"[tiab] OR \"sun screens\"[tiab] OR \"sunscreening agents\"[tiab] OR \"sun protection factor\"[tiab] OR \"broad-spectrum photoprotection\"[tiab] OR \"topical photoprotection\"[tiab] OR sunblock*[tiab]) AND (photoaging[tiab] OR photoageing[tiab] OR \"photo-aging\"[tiab] OR \"photo-ageing\"[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR \"cutaneous aging\"[tiab] OR \"cutaneous ageing\"[tiab] OR photodamage*[tiab] OR \"photo-damage\"[tiab] OR \"actinic damage\"[tiab] OR wrinkle*[tiab])"
-  }
+  },
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post.html": {
   "verdict": "還不確定",
@@ -189,13 +194,14 @@
    "note": "觀察性研究只顯示睡前用手機跟睡不好有關，沒有直接試驗減少使用能不能縮短入睡時間。",
    "checked": "2026-12-23",
    "query": "(smartphone[tiab] OR mobile phone[tiab] OR cell phone[tiab] OR screen time[tiab] OR screen use[tiab] OR electronic device[tiab] OR electronic media[tiab] OR bedtime screen[tiab] OR light-emitting[tiab] OR tablet[tiab] OR digital device[tiab]) AND (sleep onset[tiab] OR sleep latency[tiab] OR sleep onset latency[tiab] OR time to fall asleep[tiab] OR falling asleep[tiab] OR sleep quality[tiab] OR sleep[tiab])"
-  }
+  },
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post_17.html": {
   "subject": "喝甜菜根汁降血壓",
   "verdict": "好像有幫助",
   "stars": 2,
-  "point": "68 位高血壓患者每天喝 250 毫升含硝酸鹽的甜菜根汁，四週後 24 小時平均收縮壓比起始值低 7.7 毫米汞柱。另一項 16 位健康成人的小型試驗，喝六天後收縮壓比安慰劑低約 5。兩項都是短期試驗。",
+  "point": "統合 11 項試驗、349 位高血壓患者：甜菜根汁讓診間收縮壓平均降 5.31 毫米汞柱，但舒張壓和 24 小時血壓沒有明顯差異。本文引用的 68 人試驗看到 24 小時收縮壓降 7.7，比整體證據樂觀。",
   "todo": "想試可以當成飲食的一部分，但不要拿來取代降壓藥，也不要自行改藥量。研究最長只做四週，長期喝的效果沒有測過。",
   "caveats": [
    "高血壓試驗只做四週，作者自己也說時間太短，不能推論長期控壓，也不能推論中風或心臟病會變少。",
@@ -227,13 +233,15 @@
    "note": "兩篇都支持收縮壓下降約 5 毫米汞柱。但較新的回顧發現 24 小時血壓沒有明顯差異，和文章引用的主試驗不同。",
    "checked": "2026-12-23",
    "query": "(beetroot[tiab] OR \"beet root\"[tiab] OR \"beetroot juice\"[tiab] OR \"red beet\"[tiab] OR \"beet juice\"[tiab] OR \"dietary nitrate\"[tiab] OR \"nitrate-rich\"[tiab] OR \"inorganic nitrate\"[tiab] OR \"nitrate supplementation\"[tiab]) AND (\"blood pressure\"[tiab] OR hypertension[tiab] OR hypertensive[tiab] OR \"systolic pressure\"[tiab] OR \"diastolic pressure\"[tiab] OR \"arterial pressure\"[tiab])"
-  }
+  },
+  "adjusted": "依統合分析調整：重點改以統合分析的結果為主，本文引用的單一試驗比整體證據樂觀。判決和可信度不變（統合分析評定證據確定性低）。",
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post_18.html": {
   "subject": "喝膠原蛋白淡化魚尾紋",
   "verdict": "還不確定",
   "stars": 2,
-  "point": "兩項 12 週小型試驗結果不一致。2018 年 64 位女性的試驗，醫師目測評分膠原蛋白組較好（p＝0.013）。2026 年 135 人的複方試驗只有 R3z 一項儀器指標較好，醫師目測兩組差不多（p＝0.74）。",
+  "point": "2025 年統合 23 項試驗、1474 人：整體看皺紋有改善，但沒拿廠商資助的研究和高品質研究都看不到效果。本文引用的兩項 12 週試驗結果也不一致，肉眼看不看得出差別還沒有定論。",
   "todo": "想試的話，用固定光線和表情拍照，自己比較前後。兩項研究都沒有測過停喝後效果能維持多久，也沒有測過喝超過 12 週會怎樣。",
   "caveats": [
    "2018 年試驗有 64 人開始，其中 11 人中途退出，只有 53 人完成；療效只分析完成的人（文章沒有寫到這一點）。",
@@ -265,7 +273,9 @@
    "note": "2025 年回顧發現高品質研究看不到效果，支持「還不確定」；2021 年回顧則認為能減少皺紋。",
    "checked": "2026-12-23",
    "query": "(collagen[tiab] OR \"collagen peptide\"[tiab] OR \"collagen peptides\"[tiab] OR \"collagen supplement\"[tiab] OR \"collagen supplementation\"[tiab] OR \"oral collagen\"[tiab] OR \"hydrolyzed collagen\"[tiab] OR \"hydrolysed collagen\"[tiab] OR \"collagen hydrolysate\"[tiab]) AND (wrinkle[tiab] OR wrinkles[tiab] OR \"crow's feet\"[tiab] OR \"skin wrinkling\"[tiab] OR \"facial wrinkles\"[tiab] OR \"skin aging\"[tiab] OR \"skin ageing\"[tiab] OR \"skin roughness\"[tiab] OR \"skin elasticity\"[tiab] OR \"skin appearance\"[tiab])"
-  }
+  },
+  "adjusted": "依統合分析調整：重點改以統合分析的結果為主。判決和可信度不變。",
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post_20.html": {
   "subject": "一天分幾次爬樓梯",
@@ -302,7 +312,8 @@
    "note": "兩篇都支持分次短運動能提升心肺耐力，方向一致。但納入的是各種短運動，不只爬樓梯。",
    "checked": "2026-12-23",
    "query": "(\"stair climbing\"[tiab] OR \"stair-climbing\"[tiab] OR \"stair climb\"[tiab] OR \"stair training\"[tiab] OR \"exercise snacks\"[tiab] OR \"exercise snack\"[tiab] OR \"high-intensity interval training\"[tiab] OR \"interval training\"[tiab] OR \"short bouts\"[tiab] OR \"brief intermittent exercise\"[tiab] OR \"vigorous intermittent lifestyle physical activity\"[tiab]) AND (\"cardiorespiratory fitness\"[tiab] OR \"aerobic fitness\"[tiab] OR \"peak oxygen uptake\"[tiab] OR \"maximal oxygen uptake\"[tiab] OR \"VO2max\"[tiab] OR \"VO2peak\"[tiab] OR \"cardiorespiratory endurance\"[tiab] OR \"aerobic capacity\"[tiab])"
-  }
+  },
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post_21.html": {
   "subject": "每天吃兩顆綠奇異果",
@@ -336,10 +347,11 @@
    "note": "鮮果有幫助、萃取補充品沒效，方向和文章相同；但這裡是跟洋車前子比，差距比文章寫的小。",
    "checked": "2026-12-23",
    "query": "(kiwifruit[tiab] OR kiwi fruit[tiab] OR kiwifruit extract[tiab] OR Actinidia[tiab] OR Actinidia deliciosa[tiab] OR Actinidia chinensis[tiab]) AND (constipation[tiab] OR functional constipation[tiab] OR chronic constipation[tiab] OR irritable bowel syndrome[tiab] OR IBS-C[tiab] OR bowel function[tiab] OR spontaneous bowel movement*[tiab] OR defecation[tiab] OR bowel movement*[tiab])"
-  }
+  },
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post_22.html": {
-  "subject": "午睡約30分鐘",
+  "subject": "下午小睡一下",
   "verdict": "好像有幫助",
   "stars": 2,
   "point": "一項32位平常睡得少的年輕人參加的小型交叉試驗發現，睡30或60分鐘後，醒來第5分鐘處理速度變慢，到第30分鐘已恢復。只有睡30分鐘改善了記住新圖片的能力。另一項研究中，從深睡醒來的人約6分鐘後數字記憶才恢復，淺睡的人約4分鐘。",
@@ -369,12 +381,14 @@
    "note": "這篇回顧也看到剛醒時表現不穩定，但沒發現睡多久有影響，也沒分析睡多深。",
    "checked": "2026-12-23",
    "query": "(nap[tiab] OR napping[tiab] OR \"daytime sleep\"[tiab] OR \"short sleep\"[tiab] OR \"sleep duration\"[tiab] OR \"sleep stage\"[tiab] OR \"slow wave sleep\"[tiab] OR \"deep sleep\"[tiab] OR \"sleep deprivation\"[tiab]) AND (\"sleep inertia\"[tiab] OR grogginess[tiab] OR drowsiness[tiab] OR \"post-sleep\"[tiab] OR \"post-awakening\"[tiab] OR \"working memory\"[tiab] OR \"cognitive performance\"[tiab] OR alertness[tiab] OR vigilance[tiab] OR \"cognitive function\"[tiab])"
-  }
+  },
+  "adjusted": "依統合分析調整：判決主題由「午睡約 30 分鐘」改為「下午小睡一下」，因為統合分析沒有發現午睡長短影響表現。判決和可信度不變。",
+  "reconciled": "2026-12-24"
  },
  "2026/12/blog-post_23.html": {
   "subject": "規律上課練太極",
   "verdict": "好像有幫助",
-  "stars": 3,
+  "stars": 2,
   "point": "204 人的試驗中，練太極 12 週，膝痛平均少 167 分（滿分 500），物理治療少 143 分，差距未達統計顯著。另一項試驗中，太極和八段錦的減痛都比只做衛教多。",
   "todo": "可選有老師帶、能穩定出席的太極或八段錦課。只在家看影片自學的效果，這兩項試驗沒有測過。正在復健的人，先和物理治療師討論。",
   "caveats": [
@@ -407,6 +421,8 @@
    "note": "回顧也認為太極能減輕膝痛，但證據品質只有低到中等，說「好像有幫助」很恰當。這兩篇摘要沒有提到和物理治療的比較。",
    "checked": "2026-12-24",
    "query": "(\"tai chi\"[tiab] OR \"tai ji\"[tiab] OR taiji[tiab] OR taichi[tiab] OR \"tai chi chuan\"[tiab] OR taijiquan[tiab]) AND (pain[tiab] OR painful[tiab] OR analgesia[tiab] OR analgesic[tiab] OR WOMAC[tiab]) AND (\"knee osteoarthritis\"[tiab] OR \"knee osteoarthritides\"[tiab] OR \"osteoarthritis of the knee\"[tiab] OR \"osteoarthritis of knee\"[tiab] OR \"knee OA\"[tiab] OR KOA[tiab] OR gonarthrosis[tiab] OR \"knee arthritis\"[tiab] OR \"degenerative knee\"[tiab])"
-  }
+  },
+  "adjusted": "依統合分析調整：可信度由 3 顆星改為 2 顆星，因為統合分析評定主要結果的證據品質只有低到中等。判決不變。",
+  "reconciled": "2026-12-24"
  }
 }

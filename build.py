@@ -296,6 +296,8 @@ def highlight_box(h):
                       for i in sr["items"])
         tail = f'<p class="sn">和本文判決{e(sr["agree"])}。{e(sr.get("note", ""))}</p>' if sr.get("agree") else ""
         srs = f'<p><b>較新的統合分析怎麼說</b></p><ul>{lis}</ul>{tail}'
+        if h.get("adjusted"):
+            srs += f'<p class="sn adj">{e(h["adjusted"])}</p>'
     src = "AI 對照原始論文查核"
     if h.get("auto"):
         src = "AI 自動對照 PubMed 摘要與開放全文查核" if h.get("fulltext") else "AI 自動對照 PubMed 摘要查核"
