@@ -93,3 +93,4 @@ footer p { margin: 0 0 6px; }
 .key details.ck { margin: 0 0 12px; }
 .key details.ck summary { cursor: pointer; }
 .key details.ck p { margin: 8px 0 0; font-size: 13px; color: var(--mute); line-height: 1.7; }
+.papers .sum { display: block; margin-top: 6px; font-size: 15px; line-height: 1.7; }
