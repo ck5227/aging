@@ -478,5 +478,33 @@
   },
   "reconciled": "2026-12-26",
   "verified": "2026-12-26"
+ },
+ "2026/12/blog-post_26.html": {
+  "subject": "有噪音時戴耳塞睡覺",
+  "verdict": "好像有幫助",
+  "stars": 2,
+  "point": "25 位健康成人的睡眠實驗中，有間歇噪音的夜晚戴耳塞，深睡平均 94.5 分鐘，沒戴是 77.6 分鐘，約多 17 分鐘。改播粉紅噪音，深睡沒有明顯增加。",
+  "todo": "窗外車聲吵時，可以試戴耳塞，但要確定聽得到警報和家人呼叫。研究只在實驗室測幾晚，沒測過在家長期使用。",
+  "caveats": [
+   "粉紅噪音可能減少快速動眼睡眠：只有間歇噪音時為 111.0 分鐘，加播 40 或 50 分貝後降為 96.6 和 89.1 分鐘（文章沒有寫到這一點）",
+   "噪音最大聲到 65 分貝時，耳塞的保護效果開始變差（文章沒有寫到這一點）",
+   "2026 年研究的參加者只有 21 到 41 歲，平均 28.5 歲，結果不一定適用中老年人（文章沒有寫到這一點）",
+   "戴耳塞的總睡眠時間沒有明顯增加，隔天早上的認知測驗和心血管測量也沒有受夜間噪音影響（文章沒有寫到認知和心血管這一點）"
+  ],
+  "check": "對照的是兩篇研究的摘要加全文，其中 2026 年那篇全文只提供到結果的一部分。文章的睡眠數字、人數和 93 次噪音都與來源相符，沒有發現數字錯誤。「2026 年 2 月 2 日線上發表」來源沒有這個日期，無法核對；2010 年研究也沒有寫明 REM 潛伏期是否從入睡起算，文章的這個說法同樣無法核對。",
+  "checked": "2026-12-27",
+  "auto": true,
+  "fulltext": [
+   "PMC13163165",
+   "PMC2887188"
+  ],
+  "sr": {
+   "items": [],
+   "agree": "",
+   "note": "",
+   "checked": "2026-12-27",
+   "query": "(earplug[tiab] OR earplugs[tiab] OR \"ear plug\"[tiab] OR \"ear plugs\"[tiab] OR \"ear protection\"[tiab] OR \"hearing protection\"[tiab]) AND (sleep[tiab] OR sleeping[tiab] OR insomnia[tiab] OR \"slow wave sleep\"[tiab] OR \"deep sleep\"[tiab] OR polysomnography[tiab] OR awakening[tiab] OR awakenings[tiab] OR arousal[tiab] OR arousals[tiab])"
+  },
+  "verified": "2026-12-27"
  }
 }
