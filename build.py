@@ -94,6 +94,8 @@ def fetch_posts():
             if not m:
                 continue
             body = clean(e["content"]["$t"])
+            # 新版文章開頭會先放一行站名標語，頁首已經有了，不重複顯示
+            body = re.sub(r"^\s*<p>\s*" + re.escape(TAGLINE) + r"\s*</p>\s*", "", body)
             # 摘要取第一段有內容的文字；開頭若只是站名標語（新版文章會先放一行標語）就跳過
             paras = [text_of(x) for x in re.findall(r"<p>(.*?)</p>", body, re.S)]
             paras = [x for x in paras if len(x) >= 15 and x.strip() != TAGLINE]
