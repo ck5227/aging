@@ -506,5 +506,44 @@
    "query": "(earplug[tiab] OR earplugs[tiab] OR \"ear plug\"[tiab] OR \"ear plugs\"[tiab] OR \"ear protection\"[tiab] OR \"hearing protection\"[tiab]) AND (sleep[tiab] OR sleeping[tiab] OR insomnia[tiab] OR \"slow wave sleep\"[tiab] OR \"deep sleep\"[tiab] OR polysomnography[tiab] OR awakening[tiab] OR awakenings[tiab] OR arousal[tiab] OR arousals[tiab])"
   },
   "verified": "2026-12-27"
+ },
+ "2026/12/blog-post_27.html": {
+  "subject": "乾燥皮膚天天擦保濕乳液",
+  "verdict": "好像有幫助",
+  "stars": 2,
+  "point": "35 位乾燥肌膚的成人，一側小腿每天擦兩次保濕品。28 天後，擦的那側含水讀值 35.2，沒擦側 22.2；每平方公尺每小時散失的水分是 7.9 克，沒擦側 9.5 克。這是小型短期試驗。",
+  "todo": "皮膚乾燥的人可以每天擦兩次保濕品，先試兩到四週，看脫屑和緊繃有沒有改善。擦超過 28 天的效果，這兩項研究沒測過。",
+  "caveats": [
+   "新研究只和「不擦」比，受試者也知道哪一腿有擦，所以無法判定是哪個成分有效，自己感覺的改善也要保守看待。",
+   "新研究只收 18 到 65 歲的白人，89% 是女性，結果不一定適用於台灣人、男性或更年長的人（文章沒有寫到這一點）。",
+   "新研究同時比較很多指標和時間點，卻沒有做多重比較校正，作者提醒統計顯著的結果要小心解讀（文章沒有寫到這一點）。"
+  ],
+  "check": "2026 年研究對照摘要加全文，2012 年研究只對照摘要。2026 年的人數、年齡、含水讀值、水分散失量和 p 值都和來源相符；2012 年的 49 人、排除 13 人、分析 36 人和各區含水讀值，來源沒有這些數字，無法核對，2026 年的發表日「10 日」也無法核對。沒有發現數字錯誤，但文章只說新研究發現水分散失減少，其實 2012 年的摘要也寫測試配方的水分散失量比沒擦的區域低。",
+  "checked": "2026-12-28",
+  "auto": true,
+  "fulltext": [
+   "PMC13158435"
+  ],
+  "sr": {
+   "items": [
+    {
+     "pmid": "32006460",
+     "year": 2020,
+     "says": "納入6項隨機試驗、1598位機構長者。部分清潔保濕照護可能減輕乾燥評分，但證據品質低。3項試驗測含水度，和一般照護沒有明顯差別，證據品質極低。"
+    },
+    {
+     "pmid": "42755659",
+     "year": 2026,
+     "says": "納入12項隨機試驗，對象是足部乾燥的糖尿病人。添加保濕等成分的乳霜，比一般基底乳霜更能減輕乾燥，證據中等；含水度也較高，但證據品質低。"
+    }
+   ],
+   "agree": "部分一致",
+   "note": "乾燥程度可能改善，方向相同。但長者試驗的含水度和水分散失沒有明顯差別，糖尿病足試驗比的是不同配方，不是擦與不擦。",
+   "checked": "2026-12-28",
+   "query": "(moisturizer*[tiab] OR moisturiser*[tiab] OR emollient*[tiab] OR \"moisturizing cream\"[tiab] OR \"moisturizing lotion\"[tiab]) AND (hydration[tiab] OR \"water content\"[tiab] OR \"transepidermal water loss\"[tiab] OR TEWL[tiab] OR \"barrier function\"[tiab] OR dryness[tiab]) AND (\"dry skin\"[tiab] OR xerosis[tiab] OR xerotic[tiab])"
+  },
+  "reconciled": "2026-12-28",
+  "verified": "2026-12-28",
+  "audit_note": "highlight 對整條（含舊研究作者全是保養品公司員工）註明「文章沒有寫到這一點」，但 article 已寫「舊研究有多位作者任職於保養品公司」；文章真正沒寫的只有新研究由 Lacer 出資且三位作者任職該公司，以及舊研究由 Beiersdorf 出資執行。"
  }
 }
