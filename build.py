@@ -94,8 +94,10 @@ def fetch_posts():
             if not m:
                 continue
             body = clean(e["content"]["$t"])
-            first = re.search(r"<p>(.*?)</p>", body, re.S)
-            excerpt = text_of(first.group(1) if first else body)
+            # 摘要取第一段有內容的文字；開頭若只是站名標語（新版文章會先放一行標語）就跳過
+            paras = [text_of(x) for x in re.findall(r"<p>(.*?)</p>", body, re.S)]
+            paras = [x for x in paras if len(x) >= 15 and x.strip() != TAGLINE]
+            excerpt = paras[0] if paras else text_of(body)
             if len(excerpt) > 90:
                 excerpt = excerpt[:88].rstrip() + "…"
             posts.append({
