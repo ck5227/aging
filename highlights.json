@@ -545,5 +545,44 @@
   "reconciled": "2026-12-28",
   "verified": "2026-12-28",
   "audit_note": "highlight 對整條（含舊研究作者全是保養品公司員工）註明「文章沒有寫到這一點」，但 article 已寫「舊研究有多位作者任職於保養品公司」；文章真正沒寫的只有新研究由 Lacer 出資且三位作者任職該公司，以及舊研究由 Beiersdorf 出資執行。"
+ },
+ "2026/12/blog-post_29.html": {
+  "subject": "有目標和回饋的步行計畫",
+  "verdict": "好像有幫助",
+  "stars": 2,
+  "point": "兩項小型隨機試驗中，肺阻塞患者參加有目標、回饋和線上支持的計畫，三到四個月後，每天比對照組多走約 779 步和 1,410 步。但走得多，不代表喘或整體生活品質一定改善。",
+  "todo": "先記下平常步數和會喘的路段，再跟醫療團隊討論每週目標。只戴計步器、自己訂目標的效果，這兩項試驗沒有單獨測過。",
+  "caveats": [
+   "2026 年試驗中，計畫組的肌肉骨骼不適通報較多，57 件比 23 件；研究者認為可能與計畫組較常有機會通報有關（文章沒有寫到這一點）。",
+   "2026 年試驗十二週後，六分鐘走路距離、喘的程度和生活品質，兩組都沒有明顯差別；其中走路測試只有 52 人完成（文章沒有寫到這一點）。",
+   "2026 年試驗的對照組缺少較多步數資料，肺功能較差的人也較容易退出，可能影響結果（文章沒有寫到這一點）。",
+   "參加者幾乎都是男性退伍軍人，追蹤只有三到四個月，女性、病情較重的人和長期效果都還不清楚。"
+  ],
+  "check": "2015 年試驗只對照摘要，2026 年試驗對照摘要加全文。文章的主要數字，包括 239 人、779 步、2.3 分、109 人、1,302 步、108 步和 1,410 步，都和來源相符，沒有發現明顯錯誤。779 步的信賴區間 241 至 1,317 步、2015 年計畫的每週目標等細節，以及該篇 3 月 26 日的線上發表日期，來源沒有這些資料，無法核對。",
+  "checked": "2026-12-29",
+  "auto": true,
+  "fulltext": [
+   "PMC13546008"
+  ],
+  "sr": {
+   "items": [
+    {
+     "pmid": "36697208",
+     "year": 2023,
+     "says": "納入38項研究、3777人，其中32項是肺阻塞。推廣活動的組別步數中位數增加705步，一般照護組為減少64步。搭配穿戴式活動監測器的研究也見到步數增加。"
+    },
+    {
+     "pmid": "32297320",
+     "year": 2020,
+     "says": "納入76項隨機試驗、8018人。各種做法多半只有單一研究，沒有哪一種被一致證實能增加活動量。計步裝置常不夠準，計畫結束後能否維持，證據也很少。"
+    }
+   ],
+   "agree": "部分一致",
+   "note": "2023年統合支持步數會增加，2020年考科藍回顧較保留，認為證據零散，長期效果不明。",
+   "checked": "2026-12-29",
+   "query": "(\"pedometer\"[tiab] OR \"pedometers\"[tiab] OR \"step counter\"[tiab] OR \"step counters\"[tiab] OR \"step count feedback\"[tiab] OR \"step goal\"[tiab] OR \"step goals\"[tiab] OR \"activity tracker\"[tiab] OR \"activity trackers\"[tiab] OR \"activity monitor\"[tiab] OR \"wearable\"[tiab] OR \"wearables\"[tiab] OR \"walking program\"[tiab] OR \"walking programme\"[tiab] OR \"walking intervention\"[tiab]) AND (\"physical activity\"[tiab] OR \"daily steps\"[tiab] OR \"step count\"[tiab] OR \"steps per day\"[tiab] OR \"walking\"[tiab] OR \"dyspnea\"[tiab] OR \"dyspnoea\"[tiab] OR \"quality of life\"[tiab]) AND (\"chronic obstructive pulmonary disease\"[tiab] OR \"COPD\"[tiab] OR \"chronic obstructive lung disease\"[tiab] OR \"chronic obstructive airway disease\"[tiab] OR \"emphysema\"[tiab] OR \"chronic bronchitis\"[tiab])"
+  },
+  "reconciled": "2026-12-29",
+  "verified": "2026-12-29"
  }
 }
