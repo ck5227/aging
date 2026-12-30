@@ -181,7 +181,7 @@ verdict 五選一：有幫助／好像有幫助／還不確定／沒有幫助／
 
 
 def reconcile(claude, post, h):
-    """依統合分析調整判決與星數（只在有找到統合分析時）。有調整回傳說明文字，沒有回傳空字串。"""
+    """依統合分析調整判決與星數（只在有找到統合分析時）。有調整回傳說明文字，沒有回傳空字串，claude 失敗回傳 None。"""
     sr = h.get("sr") or {}
     if not sr.get("items"):
         return ""
@@ -190,7 +190,7 @@ def reconcile(claude, post, h):
                                      "note": sr.get("note", "")}, "opus")
     if not r:
         print(f"  判決調整未完成：{why}")
-        return ""
+        return None
     try:
         v, s, reason = r["verdict"].strip(), int(r["stars"]), (r.get("reason") or "").strip()
     except Exception:
@@ -369,6 +369,12 @@ def main():
         hl[p["path"]]["sr"] = sr
         if sr["items"] and hl[p["path"]].get("reconciled") != sr["checked"]:
             adj = reconcile(claude, p, hl[p["path"]])
+            if adj is None:  # 技術性失敗：還原統合分析欄位，下次排程整步重做
+                if old:
+                    hl[p["path"]]["sr"] = old
+                else:
+                    del hl[p["path"]]["sr"]
+                continue
             hl[p["path"]]["reconciled"] = sr["checked"]
             if adj:
                 print(f"  {p['title']}：{adj}")
@@ -378,6 +384,7 @@ def main():
     today = datetime.now(build.TAIPEI).date().isoformat()
     audited = []
     pending = [p for p in posts if p["path"] in hl and "verified" not in hl[p["path"]]]
+    pending = [p for p in pending if "sr" in hl[p["path"]]]  # 統合分析還沒完成的，等完成後再複查
     for p in pending[:99 if "--audit-all" in sys.argv else PER_RUN]:
         h = hl[p["path"]]
         issues = audit(claude, p, h)

@@ -40,15 +40,18 @@ VERIFY_PROMPT = ("你是獨立的查核員，態度嚴格。輸入是一個 JSON
 
 
 def verify(claude, abst, cand):
-    """另一個模型獨立查核一批結論；回傳通過的 PMID 集合（查核本身失敗時回傳空集合，寧可不放）。"""
+    """另一個模型獨立查核一批結論；回傳通過的 PMID 集合；查核本身失敗時回傳 None（不顯示，下次重試）。"""
     res = subprocess.run([claude, "-p", VERIFY_PROMPT, "--model", "opus"],
                          input=json.dumps({"abstracts": "\n\n\n".join(abst[k] for k in cand), "summaries": cand}, ensure_ascii=False),
                          capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900, cwd=Path.home())
     m = re.search(r"\{.*\}", res.stdout, re.S)
     try:
-        out = json.loads(m.group(0)) if m and not res.returncode else {}
+        out = json.loads(m.group(0)) if m and not res.returncode else None
     except Exception:
-        out = {}
+        out = None
+    if not isinstance(out, dict):
+        print("獨立查核失敗：", (res.stderr or res.stdout)[:200])
+        return None
     ok = set()
     for k in cand:
         v = out.get(k)
@@ -116,6 +119,8 @@ def summarize(claude, rows, sums):
                 print(f"結論未採用（過長或有摘要找不到的數字）：{k}")
                 sums[k] = ""
         ok = verify(claude, have, cand) if cand else set()
+        if ok is None:
+            continue
         for k, s in cand.items():
             sums[k] = s if k in ok else ""
             added += k in ok
@@ -170,6 +175,8 @@ def main():
             abst = fetch_abstracts(batch)
             cand = {k: sums[k] for k in batch if k in abst}
             ok = verify(claude, abst, cand)
+            if ok is None:
+                continue
             for k in cand:
                 if k not in ok:
                     sums[k] = ""
