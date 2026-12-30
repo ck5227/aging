@@ -622,7 +622,7 @@
    "checked": "2026-12-30",
    "query": "(oat[tiab] OR oats[tiab] OR oatmeal[tiab] OR \"oat bran\"[tiab] OR \"oat beta-glucan\"[tiab] OR barley[tiab] OR \"barley beta-glucan\"[tiab]) AND (\"LDL cholesterol\"[tiab] OR \"LDL-C\"[tiab] OR LDL[tiab] OR \"low-density lipoprotein\"[tiab] OR \"low density lipoprotein\"[tiab] OR cholesterol[tiab] OR hypercholesterolemia[tiab] OR hypercholesterolaemia[tiab] OR lipids[tiab] OR \"lipid profile\"[tiab])"
   },
-  "adjusted": "依統合分析調整：判決由「好像有幫助」改為「有幫助」，可信度由 2 顆星改為 3 顆星。判決和可信度都調高：統合分析一致顯示燕麥、大麥能降低LDL，證據等級高；但替換主食的做法不完全相同，哪種較好也未定，故不給滿分。",
+  "adjusted": "依統合分析調整：判決由「好像有幫助」改為「有幫助」，可信度由 2 顆星改為 3 顆星，因為 2021 年的回顧直接評估了燕麥、大麥這類食物，降低 LDL 的證據等級為高。哪一種比較好還沒有定論，所以不給滿分。",
   "reconciled": "2026-12-30",
   "verified": "2026-12-30"
  }

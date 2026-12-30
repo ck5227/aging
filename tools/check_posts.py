@@ -177,7 +177,7 @@ reviews（同主題較新的統合分析各說了什麼）、agree、note。這�
 5. 統合分析發現高品質研究看不到效果、或整體沒有差異時，verdict 要往「還不確定」或「沒有幫助」調整。
 6. 沒有明確理由就維持原判，不要為了改而改。
 verdict 五選一：有幫助／好像有幫助／還不確定／沒有幫助／可能有害。
-只輸出一個 JSON 物件：{"verdict": "...", "stars": 數字, "reason": "有調整時用一句話說明改了什麼、為什麼，60 字以內，不要寫任何數字；沒有調整給空字串"}"""
+只輸出一個 JSON 物件：{"verdict": "...", "stars": 數字, "direct": true 或 false（至少一篇統合分析直接評估了 subject 的做法和同類族群才是 true；有疑慮就給 false）, "reason": "有調整時用一句話說明改了什麼、為什麼，60 字以內，不要寫任何數字；沒有調整給空字串"}"""
 
 
 def reconcile(claude, post, h):
@@ -196,6 +196,11 @@ def reconcile(claude, post, h):
     except Exception:
         return ""
     if v not in VERDICTS or not 1 <= s <= 4 or (v, s) == (h["verdict"], h["stars"]) or not 5 <= len(reason) <= 120 or numbers(reason):
+        return ""
+    rank = {"沒有幫助": 0, "還不確定": 1, "好像有幫助": 2, "有幫助": 3}
+    raised = s > h["stars"] or (v in rank and h["verdict"] in rank and rank[v] > rank[h["verdict"]])
+    if raised and r.get("direct") is not True:  # 規則 4：間接證據不可調高，由程式把關
+        print(f"  未採用調高（間接證據）：{post['title']}：{reason}")
         return ""
     parts = []
     if v != h["verdict"]:
