@@ -584,5 +584,46 @@
   },
   "reconciled": "2026-12-29",
   "verified": "2026-12-29"
+ },
+ "2026/12/ldl_01222275675.html": {
+  "subject": "用燕麥或大麥換部分主食",
+  "verdict": "有幫助",
+  "stars": 3,
+  "point": "膽固醇偏高的人每天用100克燕麥換部分主食，六週後LDL比吃小麥麵條的人多降0.22 mmol/L。另一項68人的六週試驗，還分不出燕麥和大麥誰比較好。",
+  "todo": "可以把一部分白飯或麵條換成燕麥或全穀大麥，選自己吃得慣的。在家煮大麥飯的效果，這兩項試驗沒有測過。",
+  "caveats": [
+   "2026年的試驗中，三組LDL整體比較未達統計顯著（p＝0.0638），所以大麥能不能降LDL，單靠這項試驗還不能確定。",
+   "2026年的試驗吃的是廠商提供的穀物棒、穀片和餅乾，不是燕麥粥或大麥飯，結果不一定能直接套用（文章沒有寫到這一點）。",
+   "燕麥組的LDL顆粒總數明顯低於對照組，大麥組的舒張壓則比對照組低3.0 mmHg，但這些是次要結果，作者提醒要謹慎解讀（文章沒有寫到這一點）。",
+   "2012年的試驗無法讓參加者和研究人員不知道吃的是哪一種，兩組也共有16人退出或被排除，沒有納入分析（文章沒有寫到這一點）。"
+  ],
+  "check": "對照的是兩篇摘要加全文：人數、份量、六週時間、LDL降幅0.39與0.17 mmol/L，以及兩個p值都和來源相符，沒有發現明顯錯誤。2026年三組的期末數值113.4、115.7、124.6 mg/dL，來源沒有這些數字，無法直接核對，但換算出的組間差距11.2和8.9 mg/dL與來源一致。文章說Kellogg出的是「部分」經費，來源只寫接受該公司資助，是否只占部分無法核對。",
+  "checked": "2026-12-30",
+  "auto": true,
+  "fulltext": [
+   "PMC13567619",
+   "PMC3489577"
+  ],
+  "sr": {
+   "items": [
+    {
+     "pmid": "35631184",
+     "year": 2022,
+     "says": "納入13項隨機試驗、927位膽固醇偏高的人。補充燕麥β-聚葡萄糖，LDL平均多降0.27 mmol/L，三酸甘油酯和HDL沒有明顯變化。"
+    },
+    {
+     "pmid": "33762150",
+     "year": 2021,
+     "says": "整理37份指引、108篇系統性回顧和20項隨機試驗。燕麥、大麥等富含水溶性纖維的食物，可讓LDL至少降0.20到0.40 mmol/L，證據等級高。"
+    }
+   ],
+   "agree": "一致",
+   "note": "燕麥能降LDL，幅度和文章的0.22 mmol/L接近。大麥也列為有效，但兩篇摘要都沒說哪一種比較好。",
+   "checked": "2026-12-30",
+   "query": "(oat[tiab] OR oats[tiab] OR oatmeal[tiab] OR \"oat bran\"[tiab] OR \"oat beta-glucan\"[tiab] OR barley[tiab] OR \"barley beta-glucan\"[tiab]) AND (\"LDL cholesterol\"[tiab] OR \"LDL-C\"[tiab] OR LDL[tiab] OR \"low-density lipoprotein\"[tiab] OR \"low density lipoprotein\"[tiab] OR cholesterol[tiab] OR hypercholesterolemia[tiab] OR hypercholesterolaemia[tiab] OR lipids[tiab] OR \"lipid profile\"[tiab])"
+  },
+  "adjusted": "依統合分析調整：判決由「好像有幫助」改為「有幫助」，可信度由 2 顆星改為 3 顆星。判決和可信度都調高：統合分析一致顯示燕麥、大麥能降低LDL，證據等級高；但替換主食的做法不完全相同，哪種較好也未定，故不給滿分。",
+  "reconciled": "2026-12-30",
+  "verified": "2026-12-30"
  }
 }
