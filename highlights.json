@@ -625,5 +625,32 @@
   "adjusted": "依統合分析調整：判決由「好像有幫助」改為「有幫助」，可信度由 2 顆星改為 3 顆星，因為 2021 年的回顧直接評估了燕麥、大麥這類食物，降低 LDL 的證據等級為高。哪一種比較好還沒有定論，所以不給滿分。",
   "reconciled": "2026-12-30",
   "verified": "2026-12-30"
+ },
+ "2026/12/blog-post_30.html": {
+  "subject": "線上失眠課程",
+  "verdict": "好像有幫助",
+  "stars": 2,
+  "point": "慢性失眠成人上完六堂線上課，55% 的人睡眠效率超過 85%，一般照護組只有 8%。但在 80 位纖維肌痛患者的試驗中，標準課程沒有明確改善失眠或生活品質。",
+  "todo": "長期失眠的人，可以和醫師討論線上失眠認知行為治療。有纖維肌痛的人，記得說明疼痛狀況。由專人依疼痛調整課程，這兩項試驗沒測過。",
+  "caveats": [
+   "2012 年試驗只有 164 人，課後只追蹤 8 週，睡眠結果靠自填日記，白天狀況的改善也比較小（文章沒有寫到追蹤時間和白天狀況）。",
+   "課程含有限制睡眠時間的練習，纖維肌痛試驗排除了癲癇、懷孕或哺乳、常上夜班的人，結果不能直接套用在他們身上（文章沒有寫到這一點）。",
+   "纖維肌痛試驗中，課程組自述的睡眠時間在十二個月時多 0.69 小時，但手腕活動記錄器在三個月時沒有測到差異，研究者提醒要小心解讀（文章沒有寫到這一點）。",
+   "纖維肌痛試驗到十二個月時只剩 67.5% 的人完成追蹤，參加訪談的也只有 8 人，長期結果和訪談內容都要保守看待（文章沒有寫到這一點）。"
+  ],
+  "check": "對照的是 2012 年試驗的摘要，以及 2026 年試驗的摘要加全文（提供的全文在討論段中斷）。文章寫到的主要研究數字都和來源相符，包括 55%、17%、8%，以及 −3.33 分和 −1.94 分的差距與信賴區間，沒有發現數字錯誤。2012 年課程「每週一次、連續六週」和「主要作者持有課程公司股份」，提供的摘要沒有寫，無法核對。",
+  "checked": "2026-12-31",
+  "auto": true,
+  "fulltext": [
+   "PMC13854298"
+  ],
+  "sr": {
+   "items": [],
+   "agree": "",
+   "note": "",
+   "checked": "2026-12-31",
+   "query": "(\"internet-delivered\"[tiab] OR \"internet-based\"[tiab] OR \"web-based\"[tiab] OR \"online\"[tiab] OR \"digital\"[tiab] OR \"computerized\"[tiab] OR \"computerised\"[tiab] OR \"eHealth\"[tiab] OR \"app-based\"[tiab] OR \"iCBT\"[tiab] OR \"iCBT-I\"[tiab] OR \"dCBT-I\"[tiab] OR \"dCBT\"[tiab] OR \"eCBT-I\"[tiab]) AND (\"insomnia\"[tiab] OR \"sleeplessness\"[tiab] OR \"sleep initiation and maintenance disorders\"[tiab] OR \"sleep efficiency\"[tiab] OR \"sleep quality\"[tiab] OR \"iCBT-I\"[tiab] OR \"dCBT-I\"[tiab] OR \"eCBT-I\"[tiab])"
+  },
+  "verified": "2026-12-31"
  }
 }
