@@ -652,5 +652,40 @@
    "query": "(\"internet-delivered\"[tiab] OR \"internet-based\"[tiab] OR \"web-based\"[tiab] OR \"online\"[tiab] OR \"digital\"[tiab] OR \"computerized\"[tiab] OR \"computerised\"[tiab] OR \"eHealth\"[tiab] OR \"app-based\"[tiab] OR \"iCBT\"[tiab] OR \"iCBT-I\"[tiab] OR \"dCBT-I\"[tiab] OR \"dCBT\"[tiab] OR \"eCBT-I\"[tiab]) AND (\"insomnia\"[tiab] OR \"sleeplessness\"[tiab] OR \"sleep initiation and maintenance disorders\"[tiab] OR \"sleep efficiency\"[tiab] OR \"sleep quality\"[tiab] OR \"iCBT-I\"[tiab] OR \"dCBT-I\"[tiab] OR \"eCBT-I\"[tiab])"
   },
   "verified": "2026-12-31"
+ },
+ "2026/12/blog-post_31.html": {
+  "subject": "改用電熱眼罩",
+  "verdict": "還不確定",
+  "stars": 2,
+  "point": "15 人各用五天的小型試驗中，電熱款的淚膜平均維持 9.5 秒，自發熱款 7.9 秒。但症狀問卷是 5.6 分和 5.9 分，沒有明確差別，還不能說換了會更舒服。",
+  "todo": "不必只為了淚膜多撐幾秒就急著換。可記下何時乾澀、讀多久要休息，看眼科時一起討論。長輩長期使用電熱款的效果，這項試驗沒測過。",
+  "caveats": [
+   "電熱眼罩試驗只有 15 人，平均約 22 歲，只用五天，又都是瞼板腺功能障礙的人，不能直接套用到長輩或其他乾眼。",
+   "2014 年研究到三個月時，蒸氣組有 78.3% 的人不適程度改善，溫毛巾組是 45.5%，差異達統計顯著（p＝0.023）（文章沒有寫到這一點）。",
+   "2014 年研究的自發熱組有 8 人因無法啟動發熱包而退出，這組的結果要保守看待（文章沒有寫到這一點）。",
+   "電熱眼罩試驗原本計畫最多收 50 人，最後只收 15 人，而且開始收案後才登錄（文章沒有寫到這一點）。"
+  ],
+  "check": "對照的是兩篇研究的摘要加全文，文章的主要數字都能在來源找到，1.6 秒是由兩個平均值相減而得，沒有發現明顯錯誤。但來源本身有出入：自發熱款第五天的淚膜時間，全文表格是 7.9 秒，摘要是 7.21 秒；症狀比較的 p 值，表格是 0.59，內文是 0.355，文章採用的都是表格數字。2014 年研究的摘要寫每組 25 人，全文則寫 75 人收案後排除 3 人，由 72 人隨機分組，所以文章說的「75 人隨機分組」和全文不一致。",
+  "checked": "2027-01-01",
+  "auto": true,
+  "fulltext": [
+   "PMC13660908",
+   "PMC4254858"
+  ],
+  "sr": {
+   "items": [
+    {
+     "pmid": "39986438",
+     "year": 2025,
+     "says": "納入7項隨機試驗、367位瞼板腺功能障礙患者。整體療效沒有明確勝過對照或熱毛巾，但症狀問卷和淚膜穩定度改善較多，淚膜結果的異質性偏高。"
+    }
+   ],
+   "agree": "部分一致",
+   "note": "回顧比的是熱敷裝置和對照組或熱毛巾，看到淚膜和症狀有改善；沒有直接比電熱款和自發熱款，所以換款是否更舒服仍不確定。",
+   "checked": "2027-01-01",
+   "query": "(\"heated eye mask\"[tiab] OR \"heated eye masks\"[tiab] OR \"warming eye mask\"[tiab] OR \"eyelid warming\"[tiab] OR \"lid warming\"[tiab] OR \"eyelid warming device\"[tiab] OR \"warm compress\"[tiab] OR \"warm compresses\"[tiab] OR \"warming mask\"[tiab] OR \"warming masks\"[tiab] OR \"eyelid heating\"[tiab]) AND (\"tear film\"[tiab] OR \"tear break-up time\"[tiab] OR \"tear breakup time\"[tiab] OR TBUT[tiab] OR NIBUT[tiab] OR symptom[tiab] OR symptoms[tiab] OR OSDI[tiab] OR comfort[tiab] OR \"lipid layer\"[tiab]) AND (\"dry eye\"[tiab] OR \"dry eyes\"[tiab] OR \"dry eye disease\"[tiab] OR \"meibomian gland dysfunction\"[tiab] OR xerophthalmia[tiab] OR \"ocular dryness\"[tiab])"
+  },
+  "reconciled": "2027-01-01",
+  "verified": "2027-01-01"
  }
 }
